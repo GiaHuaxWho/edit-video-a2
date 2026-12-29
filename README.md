@@ -2,7 +2,7 @@
 
 Bộ dựng video dọc 1080×1920 cho kênh Nhạn Nhạn: cắt giấy 4 tầng, sơ đồ 2D, chị Nhạn nhép miệng (HeyGen), B-roll xưởng, phụ đề tạp chí, nhạc và tiếng động. Một AI làm một mình được, hoặc một AI điều phối cùng Muse qua SSH.
 
-Kho này **riêng tư**. Không đổi sang công khai, không commit media, `.env` hay `kit.config.json`.
+Kho này **công khai**. Không commit media, `.env`, `kit.config.json`, khóa API, link Drive nội bộ hay thông tin cá nhân. Quét lại lịch sử commit trước mỗi lần đẩy.
 
 ## Cài trên máy mới
 
