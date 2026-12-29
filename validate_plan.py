@@ -344,6 +344,9 @@ class Kiem:
         return s.L
 def kiem(P,gd='day-du',im=False):
     k=Kiem(P,gd);k.chay();F=[x for x in k.L if x['muc']=='FAIL'];W=[x for x in k.L if x['muc']=='WARN']
+    if (k.P/'STATE_AB.md').exists():   # bài thử A/B: máy tự đếm số vòng kiểm
+        import datetime
+        with (k.P/'NHAT_KY_MAY.txt').open('a',encoding='utf8') as f: f.write(f"{datetime.datetime.now():%H:%M:%S} validate[{gd}]: {len(F)} FAIL, {len(W)} WARN"+''.join(f"\n    luật {x['luat']} | {x['loi'][:160]}" for x in F)+'\n')
     if not im:
         for x in F+W: print(f"[{x['muc']}] luật {x['luat']} | {x['noi']} | {x['loi']}"+(f"\n       SỬA: {x['sua']}" if x['sua'] else ''))
         print((k.tom+'\n' if k.tom else '')+f"{'FAIL' if F else 'PASS'}: {k.P.name}, {len(F)} lỗi, {len(W)} nhắc")

@@ -25,7 +25,9 @@ def lenh(khoa,**thay):   # điền {text}, {out}... vào lệnh khai trong confi
     return c
 # ---------- sổ trạng thái
 def ma_bai(P): return P.name.split('-')[0]
-def state_file(P): return pathlib.Path(CH.CFG['state_file']) if CH.CFG.get('state_file') else P.parent/'STATE_SAN_XUAT.md'
+def state_file(P):
+    if (P/'STATE_AB.md').exists(): return P/'STATE_AB.md'   # bài thử A/B: sổ riêng trong thư mục dự án
+    return pathlib.Path(CH.CFG['state_file']) if CH.CFG.get('state_file') else P.parent/'STATE_SAN_XUAT.md'
 def cot(l): return [x.strip() for x in l.strip().strip('|').split('|')]
 def ghi_state(P,trang_thai,cong,tiep,nhat_ky):
     """Đổi đúng dòng của tập này trong bảng, các dòng khác giữ nguyên; thêm một dòng nhật ký ở cuối file."""
@@ -126,10 +128,16 @@ def final(P,a):
         if f.exists(): d=P/'work/ban_cu';d.mkdir(parents=True,exist_ok=True);f.rename(d/f'{f.stem}_{now("%m%d%H%M%S")}{f.suffix}')
     if goi(PY+[EN/'dung_ghep.py',P]) or not o.exists() or not t.exists(): dung('xuất final lỗi, xem dòng trên')
     q=vqc(P,o);print('FINAL:',o,'\nBÌA:',t);ghi_state(P,'FINAL_DUYET','Cổng 6 (xong)',f'{o.name} và {t.name}. Chưa đăng, chờ chủ kênh bảo','xuất final và ảnh bìa, '+q)
+def ghi_buoc(P,buoc,kq):   # chỉ bài thử A/B: máy tự ghi giờ và kết quả từng bước để so công bằng
+    if (P/'STATE_AB.md').exists():
+        with (P/'NHAT_KY_MAY.txt').open('a',encoding='utf8') as f: f.write(f'{now("%H:%M:%S")} step {buoc}: {kq}\n')
 def main():
     p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter);p.add_argument('du_an');p.add_argument('--step',required=True,choices=BUOC)
     for c in('--da-duyet','--chi-can-nhip','--lam-lai'): p.add_argument(c,action='store_true')
     a=p.parse_args();P=pathlib.Path(a.du_an).resolve()
     if not (P/'plan').is_dir(): dung(f'{P} không phải thư mục dự án (thiếu plan/). Chép khuôn từ templates/gd02-sample')
-    globals()[a.step.replace('-','_')](P,a);print(f'[PASS] {a.step}: {P.name}')
+    ghi_buoc(P,a.step,'bắt đầu')
+    try: globals()[a.step.replace('-','_')](P,a)
+    except BaseException as e: ghi_buoc(P,a.step,'DỪNG' if isinstance(e,SystemExit) else f'VĂNG {type(e).__name__}: {e}');raise
+    ghi_buoc(P,a.step,'PASS');print(f'[PASS] {a.step}: {P.name}')
 if __name__=='__main__': main()
