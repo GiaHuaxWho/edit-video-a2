@@ -8,8 +8,9 @@
   {"id": "kb_C0030", "so": 5, "bo": "B", "file": "kb_C0030.MP4", "w": 3840, "h": 2160, "dur": 7.51, "xoay": "transpose=1", "noi_lien": [1.1, 5.0], "micro": "lộ", "hop": "Nhịp 1"},
   {"id": "kb_C0016", "so": 6, "bo": "B", "file": "kb_C0016.MP4", "w": 3840, "h": 2160, "dur": 10.01, "xoay": "transpose=1", "noi_lien": [0.6, 4.0], "micro": "lộ", "hop": "Nhịp 1", "luu_y": "tay cầm túi trắng vân cá sấu"},
   {"id": "kb_C0050", "so": 7, "bo": "B", "file": "kb_C0050.MP4", "w": 3840, "h": 2160, "dur": 5.51, "xoay": "transpose=1", "noi_lien": [0.1, 4.1], "micro": "tay che", "hop": "Nhịp 1"},
-  {"id": "kb_C0029", "so": 8, "bo": "B", "file": "kb_C0029.MP4", "w": 3840, "h": 2160, "dur": 6.01, "xoay": "transpose=1", "noi_lien": [0.1, 4.0], "micro": "lộ", "hop": "Nhịp 1"}
+  {"id": "kb_C0029", "so": 8, "bo": "B", "file": "kb_C0029.MP4", "w": 3840, "h": 2160, "dur": 6.01, "xoay": "transpose=1", "noi_lien": [0.1, 4.0], "micro": "lộ", "hop": "Nhịp 1"},
+  {"id": "noi_gioi-thieu-19s", "so": 4, "bo": "C", "file": "noi_gioi-thieu-19s.mp4", "w": 1080, "h": 1920, "dur": 19.83, "xoay": "", "noi_lien": [0.0, 19.3], "micro": "lộ", "hop": "Nhịp 1, 2, 3", "luu_y": "có 4 lần quay, cắt cảnh ở giây 6,73 / 11,33 / 14,03: mỗi đoạn phải nằm gọn trong một lần quay; khung 0,85 để bỏ kệ trên cùng"}
  ],
- "loai_bo": ["kb_C0024_6", "noi_gioi-thieu-19s", "kb_C0056", "kb_C0024_5", "kb_C0024_17", "kb_C0024_18", "kb_C0024_19", "kb_C0045", "kb_C0022", "kb_C0021", "kb_C0055", "kb_C0015"],
+ "loai_bo": ["kb_C0024_6", "kb_C0056", "kb_C0024_5", "kb_C0024_17", "kb_C0024_18", "kb_C0024_19", "kb_C0045", "kb_C0022", "kb_C0021", "kb_C0055", "kb_C0015"],
  "chua_xep": ["kb_C0048"]
 }

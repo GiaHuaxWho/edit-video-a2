@@ -4,7 +4,7 @@ Chạy: python -X utf8 dung_ghep.py <dự án> [--nhac] [--spec] [--xem]
   --nhac: chỉ trộn các bản nhạc thử với giọng, chưa dựng hình; --spec: chỉ ghi plan/cat_giay_that.json (kèm phụ đề) để render riêng phần cắt giấy;
   --xem: xuất work/xem_truoc.mp4, không đè lên bản final
 Lần sau chạy lại chỉ render cắt giấy khi spec đổi. Đường dẫn kho hình, nhạc, tiếng động lấy từ kit.config.json; bộ nén do encoder.auto_encoder() chọn.
-plan/dung.json: phu_de 'tap_chi' (phụ đề tạp chí của cat-giay, phr đánh dấu *từ khóa*; bỏ trống là phụ đề trắng cũ), slug, prefix, phr 'cụm|cụm' (2-5 chữ), cta (số cụm chữ vàng, vị trí bắt đầu), bgm, bgm_ss, bgm_lu, thumb{canh,giay,crop,title,fs,pose,py}, nhac_thu[], meta{}
+plan/dung.json: phu_de 'tap_chi' (phụ đề tạp chí của cat-giay, phr đánh dấu *từ khóa*; bỏ trống là phụ đề trắng cũ), slug, prefix, phr 'cụm|cụm' (2-5 chữ), cta (số cụm chữ vàng, vị trí bắt đầu), bgm, bgm_ss, bgm_lu, thumb{canh,giay,crop,title,fs,pose,py}, nhac_thu[], meta{}; tùy chọn: duoi (giây hình giữ thêm sau tiếng, mặc định .45), mo_ra (giây mờ dần về đen ở cuối), co_phu_de (tỉ lệ cỡ phụ đề tạp chí, 1 là cỡ gốc)
 """
 import json,sys,re,subprocess,pathlib,hashlib,cv2,numpy as np
 from concurrent.futures import ThreadPoolExecutor
@@ -24,7 +24,7 @@ LANG=[(float(a),float(b)) for a,b in re.findall(r'silence_end: ([\d.]+) \| silen
 def vao(i):  # lúc chữ thứ i thật sự cất lên: lấy mép cuối khoảng lặng gần nhất
     if not i: return 0.0
     t=W[i]['start'];k=[e for e,d in LANG if -.12<e-t<.62 and e<W[min(i+1,len(W)-1)]['end']+.1];return min(k,key=lambda e:abs(e-t-.2)) if k else t
-TAIL=.45;N=round((dur+TAIL)*FPS);i=0;c0=[]
+TAIL=K.get('duoi',.45);N=round((dur+TAIL)*FPS);i=0;c0=[]
 for c in C: c0.append(i);i+=len(c['loi'].split())
 fr=[0]+[round((vao(k)-.07)*FPS) for k in c0[1:]]+[N]
 for k,c in enumerate(C): c['f0'],c['n']=fr[k],fr[k+1]-fr[k];c['t0']=fr[k]/FPS;c['dai_that']=c['n']/FPS;c['tu']=[(TXT[j],max(0,(vao(j) if j==c0[k] else W[j]['start'])-c['t0'])) for j in range(c0[k],c0[k]+len(c['loi'].split()))]
@@ -60,10 +60,10 @@ def dem_sfx():
         s=int((t+(.1 if k=='bay' else .16 if k=='dap' else 0)-x[al])*48000);o=max(0,-s);s=max(0,s);m=min(len(b)-o,len(A)-s);A[s:s+m]+=b[o:o+m]/max(1e-6,abs(b).max())*10**(db/20);L.append((round(t,2),k,q))
     A.tofile(T/'sfx.f32');return L
 def tron(bgm,ss,luf,out,sfx=True):
-    d=dur+TAIL;v,_=lu(['-i',G])
+    d=dur+TAIL;RA=max(1.3,K.get('mo_ra',0)+.3);v,_=lu(['-i',G])
     if K.get('vip'): VIP.nhac_dang(bgm,ss,d,C,TW,K.get('dang',4.5),K.get('lang',3)).tofile(T/'bgm.f32');run(['ffmpeg','-v','error','-y','-f','f32le','-ar','48000','-ac','2','-i',str(T/'bgm.f32'),'-c:a','pcm_f32le',str(T/'bgm.wav')]);bgm=str(T/'bgm.wav');ss=0
     b,_=lu(['-ss',str(ss),'-t',str(d),'-i',bgm]);g=v-luf-b
-    run(['ffmpeg','-v','error','-y','-i',G,'-ss',str(ss),'-stream_loop','-1','-i',bgm,'-f','f32le','-ar','48000','-ac','2','-i',str(T/'sfx.f32'),'-filter_complex',f"[0:a]aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:{d}[a];[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{d},volume={g}dB,afade=t=in:d=0.3,afade=t=out:st={d-1.3}:d=1.3[b];[2:a]atrim=0:{d},volume={v+16}dB[s];[a][b]{'[s]' if sfx else ''}amix=inputs={3 if sfx else 2}:normalize=0[o]"+('' if sfx else ';[s]anullsink'),'-map','[o]','-c:a','pcm_f32le',str(T/'mix.wav')])
+    run(['ffmpeg','-v','error','-y','-i',G,'-ss',str(ss),'-stream_loop','-1','-i',bgm,'-f','f32le','-ar','48000','-ac','2','-i',str(T/'sfx.f32'),'-filter_complex',f"[0:a]aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:{d}[a];[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{d},volume={g}dB,afade=t=in:d=0.3,afade=t=out:st={d-RA}:d={RA}[b];[2:a]atrim=0:{d},volume={v+16}dB[s];[a][b]{'[s]' if sfx else ''}amix=inputs={3 if sfx else 2}:normalize=0[o]"+('' if sfx else ';[s]anullsink'),'-map','[o]','-c:a','pcm_f32le',str(T/'mix.wav')])
     m,_=lu(['-i',str(T/'mix.wav')]);k=-12.5-m
     for _ in range(4):
         af=f'volume={k}dB,aresample=192000,alimiter=limit=0.79:attack=2:release=60:level=false,aresample=48000';i1,tp=lu(['-i',str(T/'mix.wav')],af);k+=-12.5-i1
@@ -138,9 +138,9 @@ if TC: (T/'pd.json').write_text(json.dumps({'dai':N/FPS,'phu_de':CUE},ensure_asc
 h=K['thumb'];(T/'title.txt').write_text(h['title'],encoding='utf8');TH=P/f"thumbnail_{K['prefix']}_{K['slug']}.png";OUT=P/'work/xem_truoc.mp4' if XEM else P/f"final_{K['prefix']}_{K['slug']}.mp4";TH=P/'work/tmp/bia.png' if XEM else TH
 run(['ffmpeg','-v','error','-y','-ss',str(C[h['canh']-1]['t0']+h['giay']),'-i',str(T/'v.mp4'),'-i',str(CH.POSE/f"{h.get('pose','m1')}.jpg"),'-filter_complex',f"[0:v]crop={h['crop']},scale=1080:893:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:893[a];[1:v]scale=1080:-2,crop=1080:893:0:{h.get('py',330)}[b];color=white:s=1080x134[w];[a][w][b]vstack=inputs=3,drawtext=fontfile='{FD}/DTPhudu-Bold.otf':textfile='{str(T/'title.txt').replace(chr(92),'/').replace(':',chr(92)+':')}':fontsize={h.get('fs',74)}:fontcolor=black:x=(w-text_w)/2:y=960-text_h/2,format=rgb24[o]",'-map','[o]','-frames:v','1',str(TH)])
 # 5. tiếng và xuất
-g=tron(BG(K['bgm']),K.get('bgm_ss',0),K.get('bgm_lu',15),T/'am.wav');import os;os.chdir(P)
+g=tron(BG(K['bgm']),K.get('bgm_ss',0),K.get('bgm_lu',15),T/'am.wav');import os;os.chdir(P);CO=K.get('co_phu_de',1);MO=K.get('mo_ra',0)
 # -reinit_filter 0: cảnh nào lệch nhãn (màu, vị trí điểm màu) ffmpeg cũng không dựng lại bộ lọc giữa chừng; dựng lại là setpts đếm từ 0 và rơi khung
-run(['ffmpeg','-v','error','-y','-reinit_filter','0','-i','work/tmp/v.mp4','-loop','1','-framerate','30','-i',str(TH),'-i','work/tmp/am.wav',*(['-i','work/tmp/pd.mov'] if TC else []),'-filter_complex',"[0:v]setpts=N/30/TB[v0];"+("[v0][3:v]overlay=0:1420:eof_action=pass[x];" if TC else f"[v0]ass=filename=work/tmp/subs.ass:fontsdir='{FD}'[x];")+f"[x][1:v]overlay=0:0:eof_action=pass:enable='lt(t,0.099)',format=yuv420p[v]",'-map','[v]','-map','2:a','-r','30','-fps_mode','cfr','-frames:v',str(N),'-t',str(N/FPS),*auto_encoder('xem' if XEM else 'xuat',mbps=K.get('mbps',2.2)),'-c:a','aac','-b:a','256k','-movflags','+faststart',str(OUT)])
+run(['ffmpeg','-v','error','-y','-reinit_filter','0','-i','work/tmp/v.mp4','-loop','1','-framerate','30','-i',str(TH),'-i','work/tmp/am.wav',*(['-i','work/tmp/pd.mov'] if TC else []),'-filter_complex',"[0:v]setpts=N/30/TB[v0];"+(f"[3:v]scale=trunc(iw*{CO}/2)*2:-2:flags=lanczos[pd];[v0][pd]overlay=(W-w)/2:1505-h/2:eof_action=pass[x];" if TC else f"[v0]ass=filename=work/tmp/subs.ass:fontsdir='{FD}'[x];")+f"[x][1:v]overlay=0:0:eof_action=pass:enable='lt(t,0.099)'"+(f",fade=t=out:st={N/FPS-MO:.3f}:d={MO}" if MO else '')+",format=yuv420p[v]",'-map','[v]','-map','2:a','-r','30','-fps_mode','cfr','-frames:v',str(N),'-t',str(N/FPS),*auto_encoder('xem' if XEM else 'xuat',mbps=K.get('mbps',2.2)),'-c:a','aac','-b:a','256k','-movflags','+faststart',str(OUT)])
 g2=int(subprocess.check_output(['ffprobe','-v','error','-count_packets','-select_streams','v','-show_entries','stream=nb_read_packets','-of','csv=p=0',str(OUT)]).split(b',')[0]);assert g2==N,('bản xuất thiếu khung',g2,N)
 print(OUT.name,round(N/FPS,2),'s',round(OUT.stat().st_size/1048576,1),'MB; nhạc',g,'dB; LUFS/TP',lu(['-i',str(OUT)]),'; tiếng động',len(SL))
 cap=cv2.VideoCapture(str(OUT));F=[]

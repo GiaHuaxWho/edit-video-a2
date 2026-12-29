@@ -120,21 +120,17 @@ Bắt buộc ở gốc: `ten`, `job_id`, `claims`, `canh`. Mỗi cảnh có `loi
 - `cham` ở đây là **tốc độ nguồn** (khác `cham` của B-roll): từ 0,92, tốt nhất là 1.
 - Clip phải đủ dài: `tai` + (độ dài `t` + 0,3 + 0,5) × `cham` không vượt quá độ dài clip.
 
-### Bộ Clip Vàng (không trộn A và B trong một bài)
+### Bộ Clip Vàng (chủ kênh chốt 29/12: chỉ 4 video này; không trộn A và C trong một bài vì khác áo)
 
 | Bộ | Clip | Dài | Đoạn nói liền | Hợp |
 |---|---|---|---|---|
 | **A** | `noi_thich-loai-da-nay` | 4,55 s | 0 đến 3,6 | Nhịp 1 |
 | **A** | `noi_doan-duoc-khong` | 6,55 s | 0 đến 6,5 | Nhịp 2, 3 |
 | **A** | `noi_cung-binh-luan` | 2,88 s | 0,1 đến 2,8 | quá ngắn, dự phòng |
-| **B** | `kb_C0020` | 6,51 s | 0,1 đến 5,2 | Nhịp 2 |
-| **B** | `kb_C0030` | 7,51 s | 1,1 đến 5,0 | Nhịp 1 |
-| **B** | `kb_C0016` | 10,01 s | 0,6 đến 4,0 | Nhịp 1 |
-| **B** | `kb_C0050` | 5,51 s | 0,1 đến 4,1 | Nhịp 1 |
-| **B** | `kb_C0029` | 6,01 s | 0,1 đến 4,0 | Nhịp 1 |
+| **C** | `noi_gioi-thieu-19s` (`c Nhan noi.mp4`) | 19,83 s | 4 lần quay, cắt ở 6,73 / 11,33 / 14,03 | Nhịp 1, 2, 3; lộ micro |
 
-- Mặc định dùng Bộ A theo thứ tự đã được duyệt: L1 `noi_thich-loai-da-nay`, L2 và L3 `noi_doan-duoc-khong`.
-- **Đã loại, cấm dùng:** `noi_gioi-thieu-19s`, `kb_C0024_5`, `kb_C0024_6`, `kb_C0024_17`, `kb_C0024_18`, `kb_C0024_19`, `kb_C0045`, `kb_C0022`, `kb_C0021`, `kb_C0055`, `kb_C0056`, `kb_C0015`. `kb_C0048` chưa xếp bộ, cũng không dùng.
+- Đổi nguồn giữa các bài, đừng bài nào cũng `1 - 2 - 2`. Bộ C: mỗi nhịp lấy trọn trong một lần quay khác nhau, khung 0,85.
+- **Cấm:** mọi clip `kb_C*` và mọi video ngoài 4 file trên.
 
 ### Ba câu tự hỏi trước khi báo chủ kênh
 1. **Miệng:** tôi đã mở cả ba ảnh `L*_mieng_8fps.jpg` chưa? Môi khép ở m, b, p, không đứng yên, không méo?

@@ -41,9 +41,8 @@ python -X utf8 run_episode.py <dự án> --step voice --da-duyet
    - Nhịp 3, kết bài và `Tập sau:`: 5,5 đến 8 giây, khung chia đôi.
 2. **Chỉ dùng clip đã duyệt, một bộ trang phục cho cả bài.** Danh sách: `engine/kho_clip_vang.json`.
    - Bộ A (ưu tiên): `noi_thich-loai-da-nay`, `noi_doan-duoc-khong`, `noi_cung-binh-luan`.
-   - Bộ B: `kb_C0020`, `kb_C0030`, `kb_C0016`, `kb_C0050`, `kb_C0029`.
-   - Đã loại, không dùng lại: `noi_gioi-thieu-19s`, `kb_C0024_5`, `kb_C0024_6`, `kb_C0024_17`, `kb_C0024_18`, `kb_C0024_19`, `kb_C0045`, `kb_C0022`, `kb_C0021`, `kb_C0055`, `kb_C0056`, `kb_C0015`.
-   - `kb_C0048` chưa xếp bộ, tạm không dùng.
+   - Bộ C: `noi_gioi-thieu-19s` (`c Nhan noi.mp4`), 4 lần quay, cắt ở giây 6,73 / 11,33 / 14,03; lộ micro.
+   - Chủ kênh chốt 29/12: chỉ dùng 4 video của Bộ A và Bộ C. Cấm mọi clip `kb_C*`.
 3. Khung lấy 0,75 đến 0,95 chiều cao. Nhỏ hơn là dí sát mặt, lộ micro. Làm mờ kệ trên cùng bằng `che`.
 4. Tốc độ nguồn `cham` từ 0,92 trở lên, tốt nhất là 1. Clip phải đang nói liền mạch suốt đoạn.
 5. Tiếng 48 kHz mono, đệm 0,15 giây hai đầu; hình dài hơn tiếng 0,5 giây. Lệnh tự làm phần này:
