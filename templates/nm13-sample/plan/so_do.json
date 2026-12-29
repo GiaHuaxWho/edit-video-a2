@@ -1,0 +1,255 @@
+{
+ "accent": "#e8b84a",
+ "scenes": [
+  {
+   "type": "quiz",
+   "cues": {
+    "bags": [
+     0.0,
+     0.98
+    ],
+    "question": [
+     1.81,
+     2.564
+    ],
+    "tags": [
+     1.056,
+     1.81
+    ],
+    "labels": [
+     0.603,
+     1.282
+    ],
+    "edges": [
+     3.016,
+     3.921
+    ],
+    "count": [
+     5.278,
+     6.032,
+     6.786
+    ]
+   },
+   "labels": [
+    "TÚI A",
+    "TÚI B"
+   ],
+   "tag": "DA BÒ\nTHẬT",
+   "question": "?",
+   "edges": "MÉP CẮT",
+   "count": [
+    "3",
+    "2",
+    "1"
+   ],
+   "chup": 0.86,
+   "duration": 7.54
+  },
+  {
+   "type": "rung-vun",
+   "cues": {
+    "bag": [
+     0.0,
+     0.432
+    ],
+    "label": [
+     0.24,
+     0.72
+    ],
+    "peel": [
+     0.24,
+     0.84
+    ],
+    "fall": [
+     0.288,
+     2.16
+    ]
+   },
+   "label": "SÁU THÁNG",
+   "duration": 2.4
+  },
+  {
+   "type": "quiz",
+   "cues": {
+    "bags": [
+     0.0,
+     0.144
+    ],
+    "question": [
+     0.0,
+     0.144
+    ],
+    "tags": [
+     0.0,
+     0.144
+    ],
+    "labels": [
+     0.0,
+     0.144
+    ],
+    "answer": [
+     0.288,
+     0.893
+    ]
+   },
+   "labels": [
+    "TÚI A",
+    "TÚI B"
+   ],
+   "tag": "DA BÒ\nTHẬT",
+   "question": "?",
+   "answer": 1,
+   "answer_text": "CHIẾC BÊN PHẢI",
+   "duration": 1.44
+  },
+  {
+   "type": "xe-lop",
+   "cues": {
+    "slab": [
+     0.0,
+     0.863
+    ],
+    "cut": [
+     1.007,
+     2.301
+    ],
+    "split": [
+     2.157,
+     3.02
+    ],
+    "top": [
+     2.588,
+     3.307
+    ],
+    "bottom": [
+     4.026,
+     4.889
+    ]
+   },
+   "top": "LỚP MẶT",
+   "bottom": "DA VÁNG",
+   "duration": 7.19
+  },
+  {
+   "type": "so-mat-cat",
+   "cues": {
+    "sections": [
+     0.0,
+     0.49
+    ],
+    "labels": [
+     0.204,
+     0.694
+    ],
+    "measure": [
+     0.408,
+     0.898
+    ],
+    "film": [
+     0.898,
+     1.469
+    ],
+    "bend": [
+     1.632,
+     2.448
+    ],
+    "crack": [
+     2.244,
+     2.693
+    ],
+    "peel": [
+     2.611,
+     3.835
+    ]
+   },
+   "labels": [
+    "LỚP MẶT",
+    "DA VÁNG"
+   ],
+   "film": "LỚP MÀNG",
+   "duration": 4.08
+  },
+  {
+   "type": "nguong",
+   "cues": {
+    "zoom": [
+     0.0,
+     1.008
+    ],
+    "ruler": [
+     0.252,
+     1.008
+    ],
+    "source": [
+     0.504,
+     1.26
+    ],
+    "mark": [
+     1.915,
+     2.52
+    ],
+    "below": [
+     2.016,
+     2.621
+    ],
+    "grow": [
+     2.268,
+     3.528
+    ],
+    "above": [
+     3.427,
+     4.133
+    ]
+   },
+   "mark": "0,15 ly",
+   "below": "DA",
+   "above": "PHẢI GHI:\nDA PHỦ",
+   "source": "Theo EN 15987:2022, tiêu chuẩn châu Âu",
+   "duration": 5.04
+  },
+  {
+   "type": "ba-viec",
+   "cues": {
+    "rows": [
+     [
+      0.0,
+      0.864
+     ]
+    ]
+   },
+   "question": "?",
+   "items": [
+    "HỎI: LỚP MẶT\nHAY DA VÁNG?",
+    "LẬT TRONG, COI\nMÉP DA CHƯA SƠN",
+    "TÚI DA MỀM: GẬP\nNHẸ, COI NẾP NHĂN"
+   ],
+   "duration": 2.16
+  },
+  {
+   "type": "ba-viec",
+   "cues": {
+    "rows": [
+     [
+      0.0,
+      0.437
+     ],
+     [
+      0.374,
+      0.811
+     ],
+     [
+      0.749,
+      1.186
+     ]
+    ]
+   },
+   "question": "?",
+   "items": [
+    "HỎI: LỚP MẶT\nHAY DA VÁNG?",
+    "LẬT TRONG, COI\nMÉP DA CHƯA SƠN",
+    "TÚI DA MỀM: GẬP\nNHẸ, COI NẾP NHĂN"
+   ],
+   "duration": 3.12
+  }
+ ]
+}

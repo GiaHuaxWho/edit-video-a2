@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<title>Sơ đồ 2D</title>
+<style>
+  body { margin:0; overflow:hidden; background:#0d1f1d }
+  svg { display:block; font-family:Phudu; font-synthesis:none }
+  path, circle, rect { stroke-linecap:round; stroke-linejoin:round }
+</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <radialGradient id="bg" cx="47%" cy="43%" r="60%">
+      <stop stop-color="#193c36"/><stop offset=".53" stop-color="#0d1f1d"/>
+      <stop offset="1" stop-color="#050f0e"/>
+    </radialGradient>
+    <linearGradient id="hide" x2="12%" y2="100%">
+      <stop stop-color="#39605a"/><stop offset="1" stop-color="#162c2a"/>
+    </linearGradient>
+    <linearGradient id="bag" x2="90%" y2="80%">
+      <stop stop-color="#25453e"/><stop offset="1" stop-color="#122824"/>
+    </linearGradient>
+    <pattern id="hatch" width="15" height="15" patternUnits="userSpaceOnUse">
+      <path d="M-2 2L2 -2 M0 15L15 0 M13 17L17 13" stroke="#fff9e7" opacity=".38" stroke-width="1.7"/>
+    </pattern>
+    <pattern id="tham" width="120" height="120" patternUnits="userSpaceOnUse">
+      <path d="M0 0H120M0 0V120" stroke="#a9d3c3" opacity=".17" stroke-width="2.4"/>
+      <path d="M0 60H120M60 0V120" stroke="#a9d3c3" opacity=".08" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#bg)"/>
+  <rect id="nen" x="-240" y="-240" width="1560" height="2400" fill="url(#tham)"/>
+  <g id="art"></g>
+</svg>
+<script>
+'use strict';
+const art = document.querySelector('#art'), ink = '#f6f0de', dim = '#adc6ba', dark = '#102420';
+let accent, timeline;
+const clamp = x => Math.min(1, Math.max(0, x));
+const smooth = x => clamp(x)**2 * (3-2*clamp(x));
+const phase = (t,[a,b]) => smooth((t-a)/(b-a));
+const mix = (a,b,p) => a+(b-a)*p;
+const fixed = n => +n.toFixed(2);
+const seq = (n,fn) => Array.from({length:n},(_,i)=>fn(i)).join('');
+const esc = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const group = (body,trans='',alpha=1) => alpha<=0 ? '' :
+  `<g transform="${trans}" opacity="${alpha}">${body}</g>`;
+const at = (x,y,body,alpha=1) => group(body,`translate(${x} ${y})`,alpha);
+const line = (d,col=ink,w=3,a=1,fill='none',extra='') =>
+  `<path d="${d}" stroke="${col}" stroke-width="${w}" opacity="${a}" fill="${fill}" ${extra}/>`;
+const trace = (d,p,col=ink,w=3,a=1) => p<=0?'':line(d,col,w,a,'none',
+  p>=1?'':`pathLength="1" stroke-dasharray="${p} 1"`);
+const dot = (x,y,r,col=ink,fill='none',w=3,a=1) =>
+  `<circle cx="${x}" cy="${y}" r="${r}" stroke="${col}" fill="${fill}" stroke-width="${w}" opacity="${a}"/>`;
+function label(str,x,y,size,col=ink,weight=700,width=790,anchor='middle') {
+  const rows=str.split('\n');
+  return rows.map((row,i)=>`<text x="${x}" y="${y+(i-(rows.length-1)/2)*size*1.14}"
+    text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${col}"
+    letter-spacing="${size*.018}" data-width="${width}">${esc(row)}</text>`).join('');
+}
+function arrow(x1,y1,x2,y2,p,col=accent,both=false,w=3.3,tip=13) {
+  if (!p) return '';
+  const angle=Math.atan2(y2-y1,x2-x1)*180/Math.PI, len=Math.hypot(x2-x1,y2-y1)*p;
+  const head=line(`M-${tip} -${tip*.55}L0 0L-${tip} ${tip*.55}`,col,w);
+  return group(line(`M0 0H${len}`,col,w)+at(len,0,head)+(both?group(head,'rotate(180)'):''),
+    `translate(${x1} ${y1}) rotate(${angle})`,clamp(5*p));
+}
+
+// Cùng một hình rập, quai, đường may và thẻ cho cả hai túi.
+function handbag(s,p,t) {
+  const outline='M-142 -103 Q-142 -116 -126 -116 H126 Q142 -116 142 -103 L176 99 Q180 125 153 126 H-153 Q-180 125 -176 99 Z';
+  const strap='M-85 -106 C-85 -207 -76 -274 0 -274 C76 -274 85 -207 85 -106';
+  const stitches='stroke-dasharray="5 7"';
+  let body=line(outline,'none',0,.88,'url(#bag)')+trace(outline,.46+.54*p,ink,4);
+  body+=trace(strap,.32+.68*p,ink,4)+trace('M-72 -106 C-72 -209 -62 -261 0 -261 C62 -261 72 -209 72 -106',p,ink,2.4);
+  body+=group(line('M-142 -99Q0 -84 142 -99 M-146 -70Q0 -55 146 -70',ink,2.5)
+    +line('M-142 -77Q0 -62 142 -77 M-158 109Q0 114 158 109',dim,1.8,.9,'none',stitches)
+    +[-1,1].map(k=>group(
+      line('M133 -95 C124 -12 124 79 153 125 L176 105 L142 -103Z',dim,2,.9,'#102521')
+      +line('M139 -80 Q146 72 172 106 M132 -101L142 -116',dim,1.7)
+      +line('M122 -65Q113 59 144 116',dim,1.7,.8,'none',stitches)
+      +dot(78,-103,13,ink,dark,3.5)
+      +line('M69 -100V-35L78 -27L87 -35V-100Z',ink,2.7,1,'#22413b')+dot(78,-44,3,ink,ink,1),
+      `scale(${k} 1)`)).join(''),'',p);
+  const cord=line(`M78 -103 Q56 -89 88 ${1-19*t} Q104 -81 78 -103`,ink,2.6);
+  const tag=line('M-51 20L-26 -10H26L51 20V126Q51 131 45 131H-45Q-51 131 -51 126Z',ink,2.5,1,ink)
+    +dot(0,6,5.5,dark,dark,1)+label(s.tag,0,78,33,dark,900,93);
+  if(!s.tag) return body;
+  return body+group(cord,'',t)+group(tag,`translate(88 ${1-19*t}) rotate(${-11+18*(1-t)})`,t);
+}
+function quiz(s,t,c) {
+  const bag=handbag(s,c.bags,c.tags);
+  let svg=group(label(s.question,510,435,176,accent,900,175),`translate(0 ${18*(1-c.question)})`,s.answer!=null||t<s.cues.question[0]?0:.82+.18*c.question);
+  [302,718].forEach((x,i)=>{
+    svg+=at(x,798,bag,t>=s.cues.bags[0]?1:0)+at(x,1023+17*(1-c.labels),label(s.labels[i],0,0,61,ink,700,330),c.labels);
+  });
+  // Hai ô phóng to mép cắt làm manh mối: trái là thớ da khít, phải có một lớp màng nằm riêng.
+  if(s.edges && c.edges>0) [[230,true],[790,false]].forEach(([x,grain],i)=>{
+    const R=112,id='kinh'+i;
+    svg+=trace(`M${i?800:220} 928L${i?800:220} 1066`,c.edges,accent,3.4)
+      +group(`<clipPath id="${id}"><circle r="${R-3}"/></clipPath><g clip-path="url(#${id})">`
+        +dot(0,0,R,dark,dark,1)+at(-R,-34,fibers('mep'+i,2*R,R+40,grain,0,60+i))
+        +(grain?line(`M${-R} -34H${R}`,ink,4):line(`M${-R} -58H${R}V-34H${-R}Z`,ink,2.4,1,'#60746a')
+          +line(`M${-R} -58H${R}V-34H${-R}Z`,'none',0,.9,'url(#hatch)'))+'</g>'
+        +dot(0,0,R,accent,'none',5),`translate(${x} ${1178}) scale(${.8+.2*c.edges})`,c.edges)
+      +(i?'':at(510,1096,label(s.edges,0,0,36,dim,700,270),c.edges));
+  });
+  if(s.answer!=null && c.answer>0) {
+    const x=[302,718][s.answer];
+    svg+=trace(`M${x-212} 790C${x-212} 400 ${x+212} 400 ${x+212} 800S${x-212} 1200 ${x-212} 790`,c.answer,accent,9)
+      +at(510,1240,label(s.answer_text||'',0,0,64,accent,900,790),c.answer);
+  }
+  const idx=(s.cues.count||[]).findLastIndex(n=>t>=n);
+  if(idx>=0) {
+    const start=s.cues.count[idx],end=s.cues.count[idx+1]??s.duration;
+    const u=clamp((t-start)/(end-start)), v=smooth(u*5);
+    const a=(t-s.cues.count[0])/(s.duration-s.cues.count[0]);
+    svg+=at(510,1202,dot(0,0,73,dim,'none',2,.35)
+      +trace('M0 -73 A73 73 0 1 1 -.01 -73',1-a,accent,5)
+      +label(s.count[idx],0,33+9*(1-v),97,accent,900,105),.84+.16*v);
+  }
+  return svg;
+}
+
+// Các bó sợi ngắn dùng cùng hạt giống ở mọi khung. Uốn các điểm điều khiển theo cung của tấm da.
+function random(seed) {
+  return () => ((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+}
+function fibers(id,width,height,grain,bend=0,seed=42) {
+  const rand=random(seed), bands=['','',''];
+  const yAt = x => -bend*4*(x/width)*(1-x/width);
+  const edge = `M0 0Q${width/2} ${-2*bend} ${width} 0V${height}Q${width/2} ${height-2*bend} 0 ${height}Z`;
+  const count = Math.round(width*height/(grain?280:730));
+  for(let i=0;i<count;i++) {
+    const x=rand()*(width+90)-70, v=rand(), y=height*(grain?v**1.75:v);
+    const spread=grain?4+v*23:33, len=24+rand()*83;
+    const dy=(rand()-.5)*spread*2, curl=(rand()-.5)*spread*1.55;
+    const pt=(u,d)=>`${fixed(x+len*u)} ${fixed(y+d+yAt(x+len*u))} `;
+    bands[i%3]+='M'+pt(0,0)+'C'+pt(.32,dy*.3+curl)+pt(.63,dy*.7-curl)+pt(1,dy);
+  }
+  return `<clipPath id="${id}"><path d="${edge}"/></clipPath>`
+    +line(edge,'none',0,1,grain?'url(#hide)':'#213e39')
+    +`<g clip-path="url(#${id})">`+bands.map((d,i)=>line(d,i===0?'#0b211e':dim,[3,1.8,2.4][i],[.6,.62,.34][i])).join('')+'</g>';
+}
+function surface() {
+  const r=random(189);
+  return seq(145,()=>{
+    const x=15+r()*643,y=r()*42;
+    return line(`M${fixed(x+1.4*y)} ${fixed(-y-4)}q7 -4 ${fixed(8+r()*15)} -1`,ink,1.65,.35);
+  });
+}
+function split(s,t,c) {
+  const gap=94*c.split, x=132, y=810, wide=680;
+  const upper=fibers('top',wide,188,true)+line('M0 0L72 -47H752L680 0Z',ink,3,1,'#42635b')
+    +surface()+line('M680 0L752 -47V141L680 188Z','none',0,1,'#1a342e')
+    +line('M680 0L752 -47V141',ink,2.5)+line('M752 141L680 188',ink,2.5,c.split)
+    +trace('M0 188V0H680V188',.3+.7*c.slab,ink,3.6)
+    +line('M0 9H680',ink,2,.8)+line('M0 188H680',dim,2.6,c.split);
+  const lower=fibers('bottom',wide,188,false,0,87)
+    +line('M680 0L752 -47V141L680 188Z','none',0,1,'#1a342e')
+    +line('M752 -47V141L680 188',ink,2.5)
+    +trace('M0 0V188H680V0',.3+.7*c.slab,ink,3.6)
+    +line('M0 0L72 -47H752L680 0Z',dim,2.3,c.split,'#29443e')
+    +group(seq(9,i=>at(32+i*72,-5-(i%3)*10,
+      line('M0 0q24 -16 42 -9t47 -8',dim,1.8,.52))),'',c.split);
+  let svg=at(x,y+gap,lower)+at(x,y-188-gap,upper);
+  const cx=4+750*c.cut, cutOpacity=(1-c.split)*clamp(c.cut*12);
+  svg+=at(x,y,line(`M-17 0H${cx}`,accent,4,1,'none','stroke-dasharray="15 9"')
+    +dot(cx,0,8,accent,accent,1)+dot(cx,0,16,accent,'none',2.4,.7),cutOpacity);
+  const a=c.top,b=c.bottom;
+  svg+=group(trace('M384 426H437L501 534',a,ink,2.6)
+    +dot(501,534,6,ink,ink,1,a)+label(s.top,356,444,64,ink,700,216,'end'),'',a);
+  svg+=group(trace('M629 1205H572L501 1060',b,ink,2.6)
+    +dot(501,1060,6,ink,ink,1,b)+label(s.bottom,652,1225,64,ink,700,226,'start'),'',b);
+  // mũi tên nhún, chỉ đúng lớp đang được gọi tên
+  const nhun=9*Math.sin(t*7), chi=(yy,p)=>p<=0?'':arrow(772+nhun,yy,690+nhun,yy,p,accent,false,9,26);
+  svg+=chi(y-94-gap,a*(1-b))+chi(y+94+gap,b);
+  return group(svg,`translate(0 ${25*(1-c.slab)})`,t<s.cues.slab[0]?0:.58+.42*c.slab);
+}
+
+function compare(s,t,c) {
+  const W=322,H=257,arc=72*c.bend,y=701+arc*.48;
+  const curve = x => -4*arc*(x/W)*(1-x/W);
+  // Chia cung parabol thành các đoạn Bézier bậc hai.
+  const to=(a,b,dy=0)=>`Q${(a+b)/2} ${dy+curve(a)+(b-a)*(-2*arc/W)*(1-2*a/W)} ${b} ${curve(b)+dy}`;
+  const strip=(a,b,h)=>`M${a} ${curve(a)}${to(a,b)}v${h}${to(b,a,h)}Z`;
+  let out='';
+  [155,543].forEach((x,i)=>{
+    const h=i?49:9, measureX=i?W+41:-41;
+    const face=`M0 ${h}${to(0,W,h)}V${H}${to(W,0,H)}Z`;
+    let draw=at(0,h,fibers('section'+i,W,H-h,!i,arc,92+i))+line(face,ink,3);
+    if (!i) draw+=line(strip(0,W,h),ink,2,1,ink);
+    else {
+      const peel=c.peel*(1-.05*(1+Math.sin(t*5))*(c.peel>=1?1:0));
+      const film=d=>line(d,ink,2,1,'#60746a')+line(d,accent,2.6,c.film,accent)
+        +line(d,'none',0,.9,'url(#hatch)');
+      const xc=144,yc=curve(xc);
+      const crack=`M${xc} ${yc}l-7 16 11 8 -9 12 4 13`;
+      // Giữ tiếp tuyến ở chân màng, nâng dần mép tự do.
+      if(!peel) draw+=film(strip(0,W,h));
+      else {
+        const end=xc-26*peel,top=yc-149*peel;
+        const flap=`M0 0${to(0,22)} C62 ${curve(22)-16} ${end-55*peel} ${top-6+57*peel} ${end} ${top}
+          l${-7+16*peel} ${16-9*peel} l${11-3*peel} ${8-10*peel} l${-9+26*peel} ${12-6*peel}
+          L${end-1+47*peel} ${top+h-40*peel}
+          C${end+24*peel} ${yc+h-22*peel} 70 ${curve(22)+h-21} 22 ${curve(22)+h} ${to(22,0,h)}Z`;
+        draw+=film(`M${xc} ${yc}${to(xc,W)}v${h}${to(W,xc,h)}l-1 0 -4 -13 9 -12 -11 -8Z`)
+          +film(flap);
+      }
+      draw+=trace(crack,c.crack,dark,6);
+      out+=group(label(s.film,729,435,64,accent,700,373)
+        +arrow(782,472,782,y+curve(239)-11,c.film,accent,false,4,17),'',c.film);
+    }
+    const side=i?W:0;
+    draw+=group(line(`M${side} 0H${measureX} M${side} ${H}H${measureX}`,dim,2,.79)
+      +arrow(measureX,0,measureX,H,c.measure,ink,true,2.6,11),'',c.measure);
+    out+=at(x,y,draw,t<s.cues.sections[0]?0:.54+.46*c.sections);
+    out+=at(x+W/2,1110+16*(1-c.labels),label(s.labels[i],0,0,61,ink,700,355),c.labels);
+  });
+  return out;
+}
+function threshold(s,t,c) {
+  const base=1006,mark=706,top=mix(842,498,c.grow),left=133,w=269;
+  const layer=`M0 0H${w}V${base-top}H0Z`;
+  let sample=at(left,base,fibers('base',w,178,true)+line(`M0 0H${w}V178H0Z`,ink,3))
+    +at(left,top,line(layer,ink,3,1,'#536761')+line(layer,'none',0,.75,'url(#hatch)')
+    +line(`M0 10H${w}`,ink,2,.65))
+    +arrow(442,base,442,top,c.ruler,ink,true,3,12)
+    +group(line(`M411 ${base}H461 M411 ${top}H461`,ink,2),'',c.ruler);
+  const z=.88+.12*c.zoom;
+  let out=group(sample,`translate(292 923) scale(${z}) translate(-292 -923)`,t<s.cues.zoom[0]?0:.68+.32*c.zoom);
+  out+=group(trace('M497 1006V406',c.ruler,ink,3.2)
+    +seq(31,i=>trace(`M497 ${base-20*i}h${i%5===0?47:19}`,clamp(c.ruler*32-i),ink,i%5===0?3.5:2.2)),'',c.ruler);
+  out+=group(trace(`M115 ${mark}H576`,c.mark,accent,5)
+    +dot(497,mark,8,accent,accent,1)+label(s.mark,601,mark+27,84,accent,900,300,'start'),'',c.mark);
+  out+=at(601,917+14*(1-c.below),label(s.below,0,0,73,ink,700,310,'start'),c.below);
+  out+=at(601,523+15*(1-c.above),label(s.above,0,0,66,ink,700,309,'start'),c.above);
+  out+=at(510,1320,label(s.source,0,0,37,dim,500,775),c.source);
+  return out;
+}
+
+function icon(i,p,col,s) {
+  const pen=(d,w=4)=>trace(d,p,col,w);
+  if(i===0) return pen('M-64 -59H40Q67 -59 67 -32V14Q67 41 40 41H-7L-46 70L-40 41H-58Q-84 41 -84 15V-33Q-84 -59 -64 -59Z')
+    +group(label(s.question,-8,20,85,col,700,82),'',p);
+  if(i===1) return pen('M-80 -26H-52 M-80 -15H-53 M-80 14H-46 M-80 14V-26')
+    +pen('M-51 -9A55 55 0 1 1 59 -9A55 55 0 1 1 -51 -9 M44 30L85 71',4.5)
+    +pen('M-35 -24H43 M-39 -12H46 M-34 15H39',3)
+    +pen('M-36 6Q-21 -5 -7 4T20 4T42 3 M-30 -3L-10 6L10 -3L27 6',2);
+  return pen('M-82 41C-49 41 -57 -41 0 -41S49 41 82 41V62C26 62 44 -18 0 -18S-26 62 -82 62Z')
+    +pen('M-79 51C-40 51 -47 -30 0 -30S40 51 79 51',2)
+    +pen('M-85 -9Q-83 -48 -47 -65L-63 -69M-47 -65L-52 -48 M85 -9Q83 -48 47 -65L63 -69M47 -65L52 -48',3.5);
+}
+function checklist(s,t) {
+  const rows=s.cues.rows.map(r=>phase(t,r));
+  return rows.map((p,i)=>{
+    if (t<s.cues.rows[i][0]) return '';
+    const current=1-(rows[i+1]||0), y=511+i*303;
+    const a=i===0 ? .66+.34*p : p;
+    const symbol=group(icon(i,.1+.9*p,ink,s)+group(icon(i,.1+.9*p,accent,s),'',current),`scale(${fixed(1+.06*current*p*Math.sin(t*6))})`);
+    const rule=i===2?'':trace('M132 151H888',p,dim,1.7,.45);
+    const txt=label(s.items[i],346,22,56,ink,700,550,'start');
+    return at(0,y,rule+at(218,0,symbol)+at(0,17*(1-p),txt,a),i===0 ? .85+.15*p : p);
+  }).join('');
+}
+
+// Một chiếc túi, lớp màng rách loang ở thân, vụn rơi theo quãng đường đã đi.
+function flakes(s,t,c) {
+  const r=random(31), sway=5*Math.sin(t*2.6);
+  let svg=trace('M110 1236H912',c.bag,dim,3);
+  svg+=group(group(handbag({tag:''},c.bag,0)
+    +line('M-96 -20q20 -26 52 -12q26 -16 44 8q30 4 18 32q10 26 -22 30q-20 22 -46 6q-34 10 -40 -18q-22 -20 -6 -46Z',dark,3,c.peel,'#6b5a3c')
+    +line('M52 40q16 -14 36 -4q22 2 16 24q4 22 -20 22q-22 12 -32 -8q-14 -18 0 -34Z',dark,3,c.peel,'#6b5a3c'),
+    'scale(1.55)'),`translate(510 885) rotate(${sway})`,1);
+  svg+=seq(34,i=>{
+    const born=s.cues.fall[0]+r()*(s.duration-s.cues.fall[0]), x=360+r()*300, y0=845+r()*140, far=(r()-.5)*560, z=.7+r()*1.1, spin=r()*360;
+    const u=t-born; if(u<0) return '';
+    const y=Math.min(1230-r()*8,y0+520*u*u), k=clamp((y-y0)/(1230-y0));
+    return group(line('M-13 -4L-3 -11L12 -6L9 7L-6 10Z',accent,1.5,1,'#8b7040'),`translate(${fixed(x+far*k)} ${fixed(y)}) rotate(${fixed(spin+(k<1?u*220:0))}) scale(${fixed(z)})`);
+  });
+  return svg+at(510,372+16*(1-c.label),label(s.label,0,0,72,ink,900,790),c.label);
+}
+
+const types={quiz,'rung-vun':flakes,'xe-lop':split,'so-mat-cat':compare,nguong:threshold,'ba-viec':checklist};
+window.init=async (spec,fonts)=>{
+  await Promise.all(fonts.map(async ([weight,data])=>{
+    const font=new FontFace('Phudu',`url(data:font/otf;base64,${data})`,{weight:String(weight)});
+    document.fonts.add(await font.load());
+  }));
+  await document.fonts.ready;
+  let start=0;
+  timeline=spec.scenes.map(s=>{
+    const entry={...s,start,accent:s.accent??spec.accent};
+    start+=s.duration;
+    return entry;
+  });
+};
+window.seek=function seek(time) {
+  const s=timeline.findLast(scene=>scene.start<=time+1e-8);
+  const t=Math.max(0,time-s.start), u=t/s.duration;
+  accent=s.accent;
+  const c={};
+  for(const [key,range] of Object.entries(s.cues)) {
+    if(key!=='rows' && key!=='count') c[key]=phase(t,range);
+  }
+  // Không cảnh nào được đứng hình: nền tấm lót cắt trôi chậm, máy đẩy đều theo giây, tay máy đung đưa nhẹ.
+  document.querySelector('#nen').setAttribute('transform',`translate(${fixed(time*26%120)} ${fixed(-time*17%120)})`);
+  const z=.965+Math.min(.07,.017*s.duration)*u;
+  art.setAttribute('transform',`translate(${fixed(510+5*Math.sin(t*1.7))} ${fixed(822-16*u+4*Math.cos(t*1.3))}) scale(${z}) translate(-510 -814)`);
+  art.innerHTML=types[s.type](s,t,c);
+  for(const el of art.querySelectorAll('text')) {
+    const max=Number(el.dataset.width), length=el.getComputedTextLength();
+    if(length>max) el.setAttribute('font-size',fixed(+el.getAttribute('font-size')*max/length*.99));
+  }
+};
+</script>
+</html>

@@ -1,0 +1,406 @@
+{
+ "ten": "nm13 · Hai túi cùng ghi da bò thật · Nhạn Nhạn - Soi Đồ Da",
+ "job_id": "VID-20261228-NM13-01",
+ "accent": "#e8b84a",
+ "canh": [
+  {
+   "loi": "Hai chiếc này đều ghi da bò thật. Một chiếc, sáu tháng đã nổ. Nhìn hai mép cắt đi, bạn đoán chiếc nào? Ba, hai, một.",
+   "loai": "so_do",
+   "ghi": "Đố 3-2-1. Hai ô phóng to mép cắt là manh mối: B có lớp màng nằm riêng",
+   "spec": {
+    "type": "quiz",
+    "cues": {
+     "bags": [
+      0,
+      0.13
+     ],
+     "question": [
+      0.24,
+      0.34
+     ],
+     "tags": [
+      0.14,
+      0.24
+     ],
+     "labels": [
+      0.08,
+      0.17
+     ],
+     "edges": [
+      0.4,
+      0.52
+     ],
+     "count": [
+      0.7,
+      0.8,
+      0.9
+     ]
+    },
+    "labels": [
+     "TÚI A",
+     "TÚI B"
+    ],
+    "tag": "DA BÒ\nTHẬT",
+    "question": "?",
+    "edges": "MÉP CẮT",
+    "count": [
+     "3",
+     "2",
+     "1"
+    ],
+    "chup": 0.86
+   },
+   "nghi": 1.3,
+   "phu_de": "Ba, hai, một"
+  },
+  {
+   "loi": "Có hai chị cùng phòng, mua chung một ngày.",
+   "loai": "that",
+   "src": "source-goc/hang-ton/TX033/sosanh_C0007.MP4",
+   "tai": 3,
+   "ghi": "Hai chiếc TX033 đặt cạnh nhau, xoay clip cho đứng",
+   "loc": "transpose=2"
+  },
+  {
+   "loi": "Giờ một chị vẫn xách túi đi ăn cưới,",
+   "loai": "that",
+   "src": "source-goc/hang-ton/TX033/nauddo_13-10.mp4",
+   "tai": 1,
+   "ghi": "Túi TX033 nâu, tay nhấc quai"
+  },
+  {
+   "loi": "chị kia đi tới đâu vụn nâu rơi tới đó.",
+   "loai": "so_do",
+   "ghi": "Túi đung đưa, vụn rơi thành vệt dưới đất",
+   "spec": {
+    "type": "rung-vun",
+    "cues": {
+     "bag": [
+      0,
+      0.18
+     ],
+     "label": [
+      0.1,
+      0.3
+     ],
+     "peel": [
+      0.1,
+      0.35
+     ],
+     "fall": [
+      0.12,
+      0.9
+     ]
+    },
+    "label": "SÁU THÁNG"
+   }
+  },
+  {
+   "loi": "Đáp án là chiếc bên phải.",
+   "loai": "so_do",
+   "ghi": "CHỐT ĐÁP ÁN NGAY, khoanh túi B",
+   "spec": {
+    "type": "quiz",
+    "cues": {
+     "bags": [
+      0,
+      0.1
+     ],
+     "question": [
+      0,
+      0.1
+     ],
+     "tags": [
+      0,
+      0.1
+     ],
+     "labels": [
+      0,
+      0.1
+     ],
+     "answer": [
+      0.2,
+      0.62
+     ]
+    },
+    "labels": [
+     "TÚI A",
+     "TÚI B"
+    ],
+    "tag": "DA BÒ\nTHẬT",
+    "question": "?",
+    "answer": 1,
+    "answer_text": "CHIẾC BÊN PHẢI"
+   }
+  },
+  {
+   "loi": "Vì sao? Người bán cũng không hẳn nói sai.",
+   "loai": "that",
+   "src": "kenh-nhan/_assets/chi-nhan-lipsync/01-noi-chuyen-khach-hang/2-52.mov",
+   "tai": 9,
+   "ghi": "Chị Nhạn cầm túi xem cùng khách"
+  },
+  {
+   "loi": "Tấm da bò dày, người ta xẻ ngang ra. Lớp trên còn mặt da, thớ khít. Lớp dưới là da váng, vẫn từ con bò, chỉ là không có mặt.",
+   "loai": "so_do",
+   "ghi": "Dao xẻ ngang, tách hai lớp, gọi tên từng lớp đúng lúc đọc",
+   "spec": {
+    "type": "xe-lop",
+    "cues": {
+     "slab": [
+      0,
+      0.12
+     ],
+     "cut": [
+      0.14,
+      0.32
+     ],
+     "split": [
+      0.3,
+      0.42
+     ],
+     "top": [
+      0.36,
+      0.46
+     ],
+     "bottom": [
+      0.56,
+      0.68
+     ]
+    },
+    "top": "LỚP MẶT",
+    "bottom": "DA VÁNG"
+   }
+  },
+  {
+   "loi": "Nên phải ép thêm một lớp màng cho đẹp. Thứ bong ra chính là lớp màng đó.",
+   "loai": "so_do",
+   "ghi": "Mặt cắt hai túi: gập lại thì màng nứt rồi bong",
+   "spec": {
+    "type": "so-mat-cat",
+    "cues": {
+     "sections": [
+      0,
+      0.12
+     ],
+     "labels": [
+      0.05,
+      0.17
+     ],
+     "measure": [
+      0.1,
+      0.22
+     ],
+     "film": [
+      0.22,
+      0.36
+     ],
+     "bend": [
+      0.4,
+      0.6
+     ],
+     "crack": [
+      0.55,
+      0.66
+     ],
+     "peel": [
+      0.64,
+      0.94
+     ]
+    },
+    "labels": [
+     "LỚP MẶT",
+     "DA VÁNG"
+    ],
+    "film": "LỚP MÀNG"
+   }
+  },
+  {
+   "loi": "Tới đây nhiều bạn chốt luôn: có phủ là đồ dỏm. Khoan.",
+   "loai": "that",
+   "src": "kenh-nhan/_assets/chi-nhan-lipsync/04-dung-chi-4-goc-man/2-35.mov",
+   "tai": 4,
+   "ghi": "Chị Nhạn giơ một ngón tay, đúng chữ Khoan"
+  },
+  {
+   "loi": "Túi da tốt cũng hay có phủ cho đỡ bám bẩn, chỉ là phủ mỏng.",
+   "loai": "that",
+   "src": "source-goc/source-ngoai-theo-mau-da/nâu bò (togo)/03 Trải da + Xoa da/Cận/nâu bò (togo)_Trải da + Xoa da_Cận_002.mp4",
+   "tai": 0,
+   "ghi": "Cận tay xoa mặt da, thấy rõ vân"
+  },
+  {
+   "loi": "Theo tiêu chuẩn châu Âu, phủ dày quá 0,15 ly thì phải ghi rõ là da phủ.",
+   "loai": "so_do",
+   "ghi": "Thước đo lớp phủ, qua vạch 0,15 ly thì đổi tên gọi",
+   "spec": {
+    "type": "nguong",
+    "cues": {
+     "zoom": [
+      0,
+      0.2
+     ],
+     "ruler": [
+      0.05,
+      0.2
+     ],
+     "source": [
+      0.1,
+      0.25
+     ],
+     "mark": [
+      0.38,
+      0.5
+     ],
+     "below": [
+      0.4,
+      0.52
+     ],
+     "grow": [
+      0.45,
+      0.7
+     ],
+     "above": [
+      0.68,
+      0.82
+     ]
+    },
+    "mark": "0,15 ly",
+    "below": "DA",
+    "above": "PHẢI GHI:\nDA PHỦ",
+    "source": "Theo EN 15987:2022, tiêu chuẩn châu Âu"
+   }
+  },
+  {
+   "loi": "Đi mua túi, Nhạn dặn bạn ba việc thôi.",
+   "loai": "that",
+   "src": "kenh-nhan/_assets/chi-nhan-lipsync/01-noi-chuyen-khach-hang/2-54.mov",
+   "tai": 5,
+   "ghi": "Chị Nhạn lấy túi trên kệ đưa khách"
+  },
+  {
+   "loi": "Một, hỏi thẳng: da lớp mặt hay da váng?",
+   "loai": "so_do",
+   "ghi": "Dòng 1 của danh sách",
+   "spec": {
+    "type": "ba-viec",
+    "cues": {
+     "rows": [
+      [
+       0,
+       0.4
+      ]
+     ]
+    },
+    "question": "?",
+    "items": [
+     "HỎI: LỚP MẶT\nHAY DA VÁNG?",
+     "LẬT TRONG, COI\nMÉP DA CHƯA SƠN",
+     "TÚI DA MỀM: GẬP\nNHẸ, COI NẾP NHĂN"
+    ]
+   }
+  },
+  {
+   "loi": "Hai, lật vào trong, tìm chỗ mép da chưa sơn nếu có, coi có lớp màng nằm riêng không.",
+   "loai": "that",
+   "src": "../vpc-crawl-footage/batch-1/videos/youtube-ti22JVRkN-U.mp4",
+   "tai": 0,
+   "ghi": "Cận mép da mộc, thớ lộ ra. CHỜ XƯỞNG QUAY: tay lật lòng túi tìm mép da"
+  },
+  {
+   "loi": "Ba, với túi da mềm, gập nhẹ, coi nếp nhăn mịn hay gãy thành một vệt cứng.",
+   "loai": "that",
+   "src": "../vpc-crawl-footage/batch-1/videos/youtube-c2mH8rStFCA.mp4",
+   "tai": 25.6,
+   "ghi": "Hai tay uốn miếng da"
+  },
+  {
+   "loi": "Còn ai sắp mua túi tặng bạn, gửi video này cho người ta.",
+   "loai": "so_do",
+   "ghi": "Đủ ba dòng để chụp màn hình",
+   "spec": {
+    "type": "ba-viec",
+    "cues": {
+     "rows": [
+      [
+       0,
+       0.14
+      ],
+      [
+       0.12,
+       0.26
+      ],
+      [
+       0.24,
+       0.38
+      ]
+     ]
+    },
+    "question": "?",
+    "items": [
+     "HỎI: LỚP MẶT\nHAY DA VÁNG?",
+     "LẬT TRONG, COI\nMÉP DA CHƯA SƠN",
+     "TÚI DA MỀM: GẬP\nNHẸ, COI NẾP NHĂN"
+    ]
+   },
+   "phu_de": "gửi video này\ncho người ta",
+   "vang": true
+  },
+  {
+   "loi": "Nói khéo vậy thôi, chứ nói thẳng thì ngại, phải không?",
+   "loai": "that",
+   "src": "kenh-nhan/_assets/chi-nhan-lipsync/06-gio-2-tay-ngang-vai/2-39.mov",
+   "tai": 7.4,
+   "ghi": "Chị Nhạn cười (đoạn không nói), hết bài"
+  }
+ ],
+ "claims": [
+  {
+   "text": "Hai chiếc đều ghi da bò thật, một chiếc sáu tháng đã nổ; hai chị cùng phòng",
+   "type": "minh_hoa",
+   "status": "tinh_huong_dung_lai",
+   "source_refs": []
+  },
+  {
+   "text": "Da bò dày được xẻ ngang: lớp mặt và da váng",
+   "type": "craft_general",
+   "status": "can_xuong_xac_nhan",
+   "source_refs": [
+    "S1",
+    "S2"
+   ]
+  },
+  {
+   "text": "Da váng thường được ép màng; thứ bong là lớp màng",
+   "type": "craft_general",
+   "status": "can_xuong_xac_nhan",
+   "source_refs": [
+    "S2",
+    "S3",
+    "S4"
+   ]
+  },
+  {
+   "text": "Da tốt cũng có thể có lớp phủ mỏng",
+   "type": "fact",
+   "status": "verified",
+   "source_refs": [
+    "S1"
+   ]
+  },
+  {
+   "text": "Phủ quá 0,15 ly thì phải gọi là da phủ",
+   "type": "fact",
+   "status": "verified_van_ban_EN_15987_2022",
+   "source_refs": [
+    "S1"
+   ]
+  },
+  {
+   "text": "Ba cách tự kiểm: hỏi, soi mép chưa sơn, gập nhẹ",
+   "type": "craft_general",
+   "status": "can_xuong_thu_that",
+   "source_refs": []
+  }
+ ]
+}

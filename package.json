@@ -1,0 +1,9 @@
+{
+  "name": "pn-motion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bộ dựng video dọc: cắt giấy 4 tầng, sơ đồ 2D, lipsync, B-roll",
+  "type": "commonjs",
+  "engines": { "node": ">=20" },
+  "dependencies": { "playwright-core": "^1.65.1" }
+}

@@ -1,0 +1,38 @@
+# Media: chép riêng theo ASSETS_SYNC.md, không bao giờ đưa lên GitHub
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.f32
+*.MP4
+*.MOV
+media/
+engine/cat-giay/tu-lieu/*
+!engine/cat-giay/tu-lieu/NGUON_ANH.md
+*.jpg
+*.jpeg
+*.png
+*.webp
+
+# Bí mật và cấu hình riêng từng máy
+.env
+.env.*
+!.env.example
+kit.config.json
+*.key
+*.pem
+*token*.json
+cookies*
+
+# Sinh ra khi chạy
+work/
+qc/
+du-an/
+node_modules/
+__pycache__/
+*.pyc
+.venv/

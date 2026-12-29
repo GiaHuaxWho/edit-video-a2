@@ -1,0 +1,1352 @@
+{
+ "ten": "gd02 · Louis Vuitton: họa tiết chống nhái · Nhạn Nhạn - Ghiền Đồ Da · bản VIP",
+ "job_id": "VID-20261228-GD02-01",
+ "canh": [
+  {
+   "loi": "Họa tiết này sinh ra để chống hàng nhái. Vậy mà tới giờ,",
+   "loai": "nhan",
+   "lip": "L1",
+   "ghi": "Chị Nhạn nói thẳng câu mở, vải hoa và dấu CHỐNG NHÁI dán góc dưới",
+   "lop": {
+    "tieu_de": "Sinh ra để chống nhái",
+    "vat": [
+     {
+      "loai": "vat_that",
+      "src": "ruong_hoa.png",
+      "x": 830,
+      "y": 1250,
+      "w": 320,
+      "vao": "@sinh",
+      "tu": "phai",
+      "goc": 4,
+      "mau_goc": true
+     },
+     {
+      "loai": "dau",
+      "chu": "Chống nhái",
+      "x": 330,
+      "y": 1262,
+      "co": 80,
+      "vao": "@chống",
+      "goc": -7,
+      "tu": "dap"
+     }
+    ],
+    "nguon": "Hoa văn vẽ minh họa, không phải mẫu của hãng"
+   },
+   "che": 80,
+   "dy": 44,
+   "z": [
+    1.0,
+    1.05
+   ]
+  },
+  {
+   "loi": "cái tên in trên đó vẫn nằm trong nhóm bị làm giả nhiều nhất thế giới.",
+   "loai": "cat_giay",
+   "ghi": "Ba chiếc giống hệt nhau rơi xuống, dấu đỏ đè lên",
+   "spec": {
+    "tieu_de": "Vẫn bị làm giả",
+    "nen_anh": {
+     "src": "champs_elysees.jpg",
+     "src2": "pho_arcole.jpg",
+     "tam": [
+      0.5,
+      0.7
+     ],
+     "tam2": [
+      0.5,
+      0.12
+     ]
+    },
+    "manh": [
+     {
+      "mau": "dem",
+      "x": 330,
+      "y": 720,
+      "w": 720,
+      "h": 760,
+      "goc": -1.6
+     },
+     {
+      "mau": "kem",
+      "x": 740,
+      "y": 980,
+      "w": 760,
+      "h": 800,
+      "goc": 1.8,
+      "van": "bao"
+     },
+     {
+      "mau": "nau",
+      "x": 300,
+      "y": 1210,
+      "w": 620,
+      "h": 360,
+      "goc": 2
+     }
+    ],
+    "vat": [
+     {
+      "loai": "vat_that",
+      "src": "ruong_hoa.png",
+      "x": 340,
+      "y": 590,
+      "w": 540,
+      "vao": -1,
+      "tu": "nay",
+      "goc": -5,
+      "mau_goc": true
+     },
+     {
+      "loai": "vat_that",
+      "src": "ruong_hoa.png",
+      "x": 730,
+      "y": 850,
+      "w": 540,
+      "vao": "@cái",
+      "tu": "phai",
+      "goc": 4,
+      "mau_goc": true
+     },
+     {
+      "loai": "vat_that",
+      "src": "ruong_hoa.png",
+      "x": 380,
+      "y": 1130,
+      "w": 540,
+      "vao": "@vẫn",
+      "tu": "trai",
+      "goc": -3,
+      "mau_goc": true
+     },
+     {
+      "loai": "dau",
+      "chu": "Bị làm giả\nnhiều nhất",
+      "x": 560,
+      "y": 860,
+      "co": 106,
+      "vao": "@làm",
+      "goc": -6,
+      "tu": "dap"
+     }
+    ],
+    "nguon": "Hoa văn vẽ minh họa, không phải mẫu của hãng"
+   }
+  },
+  {
+   "loi": "Paris, cuối những năm 1850.",
+   "loai": "cat_giay",
+   "ghi": "Ảnh rương nắp cong thật",
+   "spec": {
+    "tieu_de": "Paris cuối 1850",
+    "nen_anh": {
+     "src": "pho_aboukir.jpg",
+     "tam": [
+      0.5,
+      0.2
+     ]
+    },
+    "manh": [
+     {
+      "mau": "xanh",
+      "x": 800,
+      "y": 1010,
+      "w": 640,
+      "h": 700,
+      "goc": -1.8
+     },
+     {
+      "mau": "kem",
+      "x": 270,
+      "y": 1170,
+      "w": 620,
+      "h": 430,
+      "goc": 2.2,
+      "van": "ke"
+     }
+    ],
+    "vat": [
+     {
+      "loai": "vat_that",
+      "src": "ruong_nap_cong_mh.png",
+      "x": 600,
+      "y": 960,
+      "w": 820,
+      "vao": -1,
+      "tu": "nay",
+      "goc": -2,
+      "mau_goc": true
+     },
+     {
+      "loai": "anh",
+      "src": "ruong_nap_cong.jpg",
+      "x": 245,
+      "y": 560,
+      "w": 330,
+      "vao": 0.35,
+      "tu": "trai",
+      "goc": -5
+     },
+     {
+      "loai": "nhan",
+      "chu": "Rương nắp cong thật",
+      "x": 270,
+      "y": 720,
+      "co": 34,
+      "mau": "kem",
+      "vao": 0.6,
+      "goc": -3,
+      "tu": "nay"
+     }
+    ],
+    "nguon": "Ảnh phố: Charles Marville. Ảnh rương: Wikimedia Commons"
+   }
+  },
+  {
+   "loi": "Rương đi đường hồi đó nắp cong,",
+   "loai": "that",
+   "src": "source-goc/kho-broll-cat-san/03_duc-lo-dong-bua/can-canh__da-bo-tron-moc-do-ruou-cam__duc-lo__3.0s__fp28_c75s01.mp4",
+   "tai": 0,
+   "ghi": "Búa gõ mép da cận tay; rương nắp cong dán góc",
+   "lop": {
+    "vat": [
+     {
+      "loai": "vat_that",
+      "src": "ruong_nap_cong_mh.png",
+      "x": 760,
+      "y": 1130,
+      "w": 520,
+      "vao": "@đi",
+      "tu": "phai",
+      "goc": 3,
+      "mau_goc": true
+     }
+    ],
+    "nguon": "Hình rương minh họa"
+   },
+   "tieng": [
+    [
+     830,
+     0.2,
+     -19
+    ],
+    [
+     830,
+     0.45,
+     -19
+    ],
+    [
+     830,
+     0.7,
+     -19
+    ],
+    [
+     830,
+     0.92,
+     -19
+    ],
+    [
+     830,
+     1.15,
+     -19
+    ],
+    [
+     830,
+     1.4,
+     -19
+    ]
+   ]
+  },
+  {
+   "loi": "cho nước mưa trôi xuống.",
+   "loai": "cat_giay",
+   "ghi": "Mưa rơi, nước trượt theo nắp cong",
+   "spec": {
+    "tieu_de": "Nắp cong cho mưa trôi",
+    "nen_anh": {
+     "src": "pho_dechargeurs.jpg"
+    },
+    "manh": [
+     {
+      "mau": "dem",
+      "x": 330,
+      "y": 820,
+      "w": 720,
+      "h": 880,
+      "goc": 1.4
+     },
+     {
+      "mau": "kem",
+      "x": 800,
+      "y": 1130,
+      "w": 680,
+      "h": 520,
+      "goc": -2,
+      "van": "ke"
+     }
+    ],
+    "vat": [
+     {
+      "loai": "vat_that",
+      "src": "ruong_nap_cong_mh.png",
+      "x": 540,
+      "y": 980,
+      "w": 860,
+      "vao": -1,
+      "tu": "nay",
+      "goc": 0,
+      "mau_goc": true
+     },
+     {
+      "loai": "mua",
+      "x": 540,
+      "y": 640,
+      "w": 1080,
+      "h": 900,
+      "vao": "@nước"
+     },
+     {
+      "loai": "nhan",
+      "chu": "Nước trôi xuống",
+      "x": 700,
+      "y": 1300,
+      "co": 54,
+      "mau": "dem",
+      "vao": "@trôi",
+      "goc": 2,
+      "tu": "nay"
+     }
+    ],
+    "nguon": "Ảnh phố: Charles Marville, thế kỷ 19. Hình minh họa"
+   }
+  },
+  {
+   "loi": "Khổ nỗi nắp cong thì không chồng lên nhau được.",
+   "loai": "cat_giay",
+   "ghi": "Chiếc trên trượt đổ, gạch chéo đỏ",
+   "spec": {
+    "tieu_de": "Không chồng lên được",
+    "nen_anh": {
+     "src": "xuong_day_da.jpg",
+     "src2": "pho_postes.jpg",
+     "cat": [
+      0,
+      0.1,
+      1,
+      0.75
+     ],
+     "tam2": [
+      0.35,
+      0.5
+     ]
+    },
+    "bo_cuc": "H",
+    "vat": [
+     {
+      "loai": "vat_that",
+      "src": "ruong_nap_cong_mh.png",
+      "x": 500,
+      "y": 1080,
+      "w": 600,
+      "vao": -1,
+      "tu": "nay",
+      "goc": 0,
+      "mau_goc": true
+     },
+     {
+      "loai": "vat_that",
+      "src": "ruong_nap_cong_mh.png",
+      "x": 500,
+      "y": 650,
+      "w": 560,
+      "vao": 0.3,
+      "tu": "tren",
+      "goc": 0,
+      "mau_goc": true,
+      "di": {
+       "luc": "@không",
+       "trong": 0.5,
+       "x": 170,
+       "y": 80,
+       "goc": 23
+      }
+     },
+     {
+      "loai": "but",
+      "kieu": "cheo",
+      "x": 540,
+      "y": 800,
+      "w": 430,
+      "h": 380,
+      "vao": "@chồng"
+     }
+    ],
+    "nguon": "Ảnh xưởng dây da: Fortepan, 1908. Hình minh họa"
+   }
+  },
+  {
+   "loi": "Louis Vuitton làm chiếc rương nắp phẳng,",
+   "loai": "cat_giay",
+   "ghi": "Chân dung trong khung bầu dục, rương phẳng trượt vào",
+   "spec": {
+    "tieu_de": "Louis Vuitton",
+    "nen_anh": {
+     "src": "xuong_yen_cuong.jpg",
+     "src2": "pho_taitbout.jpg",
+     "cat": [
+      0.03,
+      0.08,
+      0.84,
+      0.72
+     ],
+     "tam2": [
+      0.5,
+      0.45
+     ]
+    },
+    "bo_cuc": "D",
+    "vat": [
+     {
+      "loai": "anh",
+      "src": "lv_chan_dung.jpg",
+      "x": 320,
+      "y": 710,
+      "w": 500,
+      "vao": -1,
+      "tu": "nay",
+      "goc": -3,
+      "cat": [
+       0.05,
+       0.07,
+       0.9,
+       0.86
+      ],
+      "bau_duc": true
+     },
+     {
+      "loai": "vat_that",
+      "src": "ruong_tron.png",
+      "x": 650,
+      "y": 1090,
+      "w": 720,
+      "vao": "@chiếc",
+      "tu": "tay",
+      "goc": 1,
+      "mau_goc": true,
+      "tay_x": 420,
+      "tay_y": -190
+     },
+     {
+      "loai": "nhan",
+      "chu": "Nắp phẳng",
+      "x": 800,
+      "y": 790,
+      "co": 62,
+      "mau": "do",
+      "vao": "@nắp",
+      "goc": 4,
+      "tu": "nay"
+     }
+    ],
+    "nguon": "Ảnh: Wikimedia Commons, phạm vi công cộng. Rương: Smithsonian, CC0"
+   }
+  },
+  {
+   "loi": "bọc vải chống nước,",
+   "loai": "that",
+   "src": "source-goc/kho-broll-cat-san/02_lang-dan-boi-keo/trung-canh__da-bo-hat-nau-dam__lang-dan__5.0s__fp28_c76s01.mp4",
+   "tai": 0.3,
+   "ghi": "Trải tấm lót, miết phẳng mặt da",
+   "lop": {
+    "vat": [
+     {
+      "loai": "vat_that",
+      "src": "ruong_tron.png",
+      "x": 760,
+      "y": 1140,
+      "w": 480,
+      "vao": -1,
+      "tu": "nay",
+      "goc": 2,
+      "mau_goc": true
+     },
+     {
+      "loai": "nhan",
+      "chu": "Vải chống nước",
+      "x": 330,
+      "y": 1290,
+      "co": 54,
+      "mau": "dem",
+      "vao": "@vải",
+      "goc": -2,
+      "tu": "nay"
+     }
+    ],
+    "nguon": "Rương: Smithsonian, CC0"
+   }
+  },
+  {
+   "loi": "xếp mấy tầng trên tàu vẫn gọn.",
+   "loai": "cat_giay",
+   "ghi": "Ba chiếc rương chồng lên nhau",
+   "spec": {
+    "tieu_de": "Xếp mấy tầng vẫn gọn",
+    "nen_anh": {
+     "src": "dai_lo_montmartre.jpg",
+     "src2": "champs_elysees.jpg",
+     "cat": [
+      0,
+      0,
+      1,
+      0.88
+     ],
+     "tam2": [
+      0.5,
+      1
+     ]
+    },
+    "bo_cuc": "B",
+    "vat": [
+     {
+      "loai": "vat_that",
+      "src": "ruong_tron.png",
+      "x": 540,
+      "y": 1165,
+      "w": 590,
+      "vao": -1,
+      "tu": "nay",
+      "goc": 0,
+      "mau_goc": true
+     },
+     {
+      "loai": "vat_that",
+      "src": "ruong_tron.png",
+      "x": 520,
+      "y": 860,
+      "w": 570,
+      "vao": "@mấy",
+      "tu": "tren",
+      "goc": -1.5,
+      "mau_goc": true
+     },
+     {
+      "loai": "vat_that",
+      "src": "ruong_tron.png",
+      "x": 560,
+      "y": 565,
+      "w": 550,
+      "vao": "@trên",
+      "tu": "tren",
+      "goc": 1.5,
+      "mau_goc": true
+     }
+    ],
+    "nguon": "Ảnh Paris khoảng 1903: H.C. White, phạm vi công cộng",
+    "mau": [
+     "xanh",
+     "kem",
+     "nau"
+    ]
+   }
+  },
+  {
+   "loi": "Bán chạy thì bị nhái.",
+   "loai": "that",
+   "src": "source-goc/kho-broll-cat-san/07_dap-van-khac-ep-khuon/can-canh__da-bo-tron-moc-nau-bo__dap-van__3.2s__fp28_ca2s01.mp4",
+   "tai": 0,
+   "ghi": "Dập vân lên da nâu",
+   "lop": {
+    "vat": [
+     {
+      "loai": "dau",
+      "chu": "Bị nhái",
+      "x": 540,
+      "y": 1120,
+      "co": 124,
+      "vao": "@bị",
+      "goc": -7,
+      "tu": "dap"
+     }
+    ]
+   }
+  },
+  {
+   "loi": "Hãng đổi sang vải kẻ sọc. Vẫn bị nhái.",
+   "loai": "cat_giay",
+   "ghi": "Vải kẻ sọc trải ra, dấu BỊ NHÁI đập xuống",
+   "spec": {
+    "tieu_de": "Đổi sang vải kẻ sọc",
+    "nen_anh": {
+     "src": "lv_giuong_1884.jpg",
+     "sang": 0.74
+    },
+    "bo_cuc": "C",
+    "vat": [
+     {
+      "loai": "vat_that",
+      "src": "ruong_tron.png",
+      "x": 520,
+      "y": 840,
+      "w": 760,
+      "vao": -1,
+      "tu": "nay",
+      "goc": -1,
+      "mau_goc": true,
+      "ra": "@đổi"
+     },
+     {
+      "vien": 10,
+      "loai": "vat_that",
+      "src": "vai_soc.png",
+      "x": 420,
+      "y": 800,
+      "w": 680,
+      "vao": "@đổi",
+      "tu": "phai",
+      "goc": -3,
+      "mau_goc": true
+     },
+     {
+      "loai": "vat_that",
+      "src": "ruong_soc.png",
+      "x": 690,
+      "y": 1120,
+      "w": 620,
+      "vao": "@vải",
+      "tu": "phai",
+      "goc": 2,
+      "mau_goc": true
+     },
+     {
+      "loai": "dau",
+      "chu": "Vẫn bị nhái",
+      "x": 540,
+      "y": 900,
+      "co": 112,
+      "vao": "@bị",
+      "goc": -7,
+      "tu": "dap"
+     }
+    ],
+    "nguon": "Nền: thư của xưởng Vuitton, 1884. Hoa văn vẽ minh họa, không phải mẫu của hãng"
+   }
+  },
+  {
+   "loi": "Năm 1888, đổi sang vải ô vuông,",
+   "loai": "cat_giay",
+   "ghi": "Vải ô vuông, số năm lớn",
+   "spec": {
+    "tieu_de": "1888: vải ô vuông",
+    "nen_anh": {
+     "src": "lv_giuong_1884.jpg",
+     "sang": 0.7,
+     "cat": [
+      0,
+      0.35,
+      1,
+      0.6
+     ]
+    },
+    "bo_cuc": "G",
+    "vat": [
+     {
+      "vien": 10,
+      "loai": "vat_that",
+      "src": "vai_soc.png",
+      "x": 640,
+      "y": 820,
+      "w": 660,
+      "vao": -1,
+      "tu": "nay",
+      "goc": 3,
+      "mau_goc": true
+     },
+     {
+      "vien": 10,
+      "loai": "vat_that",
+      "src": "vai_o.png",
+      "x": 620,
+      "y": 830,
+      "w": 680,
+      "vao": "@đổi",
+      "tu": "trai",
+      "goc": -2,
+      "mau_goc": true
+     },
+     {
+      "loai": "chu_cat",
+      "chu": "1888",
+      "x": 330,
+      "y": 520,
+      "co": 220,
+      "mau": "do",
+      "vao": 0.1,
+      "tu": "trai",
+      "goc": -5
+     }
+    ],
+    "nguon": "Nền: thư của xưởng Vuitton, 1884. Hoa văn vẽ minh họa, không phải mẫu của hãng",
+    "mau": [
+     "nau",
+     "kem",
+     "xanh"
+    ]
+   }
+  },
+  {
+   "loi": "ghi luôn tên hãng vào trong. Vẫn chưa yên.",
+   "loai": "that",
+   "src": "source-goc/kho-broll-cat-san/07_dap-van-khac-ep-khuon/can-canh__da-bo-tron-moc-nau-bo__dap-van__5.0s__fp28_ca4s01.mp4",
+   "tai": 0.5,
+   "ghi": "Chạm hoa văn lên da mộc, kính lúp soi hàng chữ",
+   "crop": "774:1376:40:544",
+   "lop": {
+    "vat": [
+     {
+      "loai": "vat_that",
+      "src": "kinh_lup_ten.png",
+      "x": 760,
+      "y": 1080,
+      "w": 460,
+      "vao": "@tên",
+      "tu": "phai",
+      "goc": 0,
+      "mau_goc": true
+     },
+     {
+      "loai": "dau",
+      "chu": "Vẫn chưa yên",
+      "x": 430,
+      "y": 1240,
+      "co": 104,
+      "vao": "@Vẫn",
+      "goc": -7,
+      "tu": "dap"
+     }
+    ],
+    "nguon": "Hoa văn vẽ minh họa, không phải mẫu của hãng"
+   }
+  },
+  {
+   "loi": "Louis mất, con trai là Georges làm tiếp.",
+   "loai": "that",
+   "src": "source-goc/kho-broll-cat-san/04_khau-tay-2-kim/trung-canh__da-bo-tron-moc-nau-dam__khau-2-kim__3.4s__fp28_b04s18.mp4",
+   "tai": 0,
+   "ghi": "Khâu tay trên kẹp gỗ, ảnh gia đình Vuitton 1888",
+   "lop": {
+    "vat": [
+     {
+      "loai": "anh",
+      "src": "lv_gia_dinh_1888.jpg",
+      "x": 700,
+      "y": 1090,
+      "w": 560,
+      "vao": "@Louis",
+      "tu": "phai",
+      "goc": 3
+     },
+     {
+      "loai": "nhan",
+      "chu": "Gia đình Vuitton, 1888",
+      "x": 560,
+      "y": 1298,
+      "co": 44,
+      "mau": "do",
+      "vao": "@con",
+      "goc": -2,
+      "tu": "nay"
+     }
+    ],
+    "nguon": "Ảnh: Wikimedia Commons, phạm vi công cộng"
+   }
+  },
+  {
+   "loi": "Năm 1896, ông rải hai chữ cái đầu tên cha lên khắp mặt vải,",
+   "loai": "cat_giay",
+   "ghi": "Chữ L, chữ V rời nhau bay vào rồi phủ lên rương",
+   "spec": {
+    "tieu_de": "1896: Monogram",
+    "nen_anh": {
+     "src": "xuong_thuoc_da.jpg",
+     "src2": "pho_arcole.jpg",
+     "lat": 1,
+     "tam2": [
+      0.5,
+      0.12
+     ]
+    },
+    "bo_cuc": "A",
+    "vat": [
+     {
+      "loai": "vat_that",
+      "src": "ruong_tron.png",
+      "x": 540,
+      "y": 1080,
+      "w": 800,
+      "vao": -1,
+      "tu": "nay",
+      "goc": -1,
+      "mau_goc": true
+     },
+     {
+      "loai": "vat_that",
+      "src": "ruong_hoa.png",
+      "x": 540,
+      "y": 1080,
+      "w": 800,
+      "vao": "@khắp",
+      "tu": "phai",
+      "goc": -1,
+      "mau_goc": true
+     },
+     {
+      "loai": "chu_cat",
+      "chu": "1896",
+      "x": 540,
+      "y": 600,
+      "co": 300,
+      "mau": "do",
+      "vao": 0.2,
+      "tu": "trai",
+      "goc": -3,
+      "ra": "@hai"
+     },
+     {
+      "loai": "chu_cat",
+      "chu": "L",
+      "x": 320,
+      "y": 600,
+      "co": 390,
+      "mau": "do",
+      "vao": "@hai",
+      "tu": "trai",
+      "goc": -8
+     },
+     {
+      "loai": "chu_cat",
+      "chu": "V",
+      "x": 760,
+      "y": 600,
+      "co": 390,
+      "mau": "vang",
+      "vao": "@cái",
+      "tu": "phai",
+      "goc": 7
+     }
+    ],
+    "nguon": "Hoa văn vẽ minh họa, không phải mẫu của hãng",
+    "mau": [
+     "kraft",
+     "xanh",
+     "nau",
+     "dem"
+    ]
+   }
+  },
+  {
+   "loi": "xen với hoa bốn cánh.",
+   "loai": "that",
+   "src": "source-goc/kho-broll-cat-san/07_dap-van-khac-ep-khuon/can-canh__da-bo-tron-moc-kem-trang-xam__dap-van__2.8s__fp28_ca1s01.mp4",
+   "tai": 0,
+   "ghi": "Ép hoa văn nổi lên da sáng"
+  },
+  {
+   "loi": "Ai muốn nhái thì phải nhái luôn cả cái tên.",
+   "loai": "that",
+   "src": "source-goc/kho-broll-cat-san/07_dap-van-khac-ep-khuon/can-canh__da-bo-tron-moc-nau-bo__dap-van__5.0s__fp28_ca9s01.mp4",
+   "tai": 0.2,
+   "ghi": "Khuôn dập xuống da nâu",
+   "lop": {
+    "vat": [
+     {
+      "loai": "vat_that",
+      "src": "ruong_hoa.png",
+      "x": 770,
+      "y": 1090,
+      "w": 440,
+      "vao": "@nhái",
+      "tu": "phai",
+      "goc": 4,
+      "mau_goc": true
+     },
+     {
+      "loai": "dau",
+      "chu": "Nhái cả cái tên",
+      "x": 470,
+      "y": 1270,
+      "co": 92,
+      "vao": "@cả",
+      "goc": -7,
+      "tu": "dap"
+     }
+    ],
+    "nguon": "Hoa văn vẽ minh họa, không phải mẫu của hãng"
+   }
+  },
+  {
+   "loi": "Còn mẫu ô vuông kia thì sao?",
+   "loai": "that",
+   "src": "source-goc/kho-broll-cat-san/05_cha-canh-son-danh-bong/can-canh__da-bo-hat-kem-trang-xam__cha-canh__4.8s__fp28_c64s02.mp4",
+   "tai": 0,
+   "ghi": "Mài cạnh da, tấm vải ô vuông dán góc",
+   "lop": {
+    "vat": [
+     {
+      "loai": "vat_that",
+      "src": "vai_o.png",
+      "x": 740,
+      "y": 1090,
+      "w": 420,
+      "vao": "@ô",
+      "tu": "phai",
+      "goc": 5,
+      "mau_goc": true,
+      "vien": 10
+     }
+    ],
+    "nguon": "Hoa văn vẽ minh họa, không phải mẫu của hãng"
+   }
+  },
+  {
+   "loi": "Năm 2015, tòa án châu Âu nói thẳng:",
+   "loai": "cat_giay",
+   "ghi": "Tờ phán quyết vẽ minh họa, số vụ thật",
+   "spec": {
+    "tieu_de": "Phán quyết EU 2015",
+    "nen_anh": {
+     "src": "toa_eu.jpg",
+     "src2": "toa_eu.jpg",
+     "cat": [
+      0,
+      0,
+      1,
+      0.6
+     ],
+     "cat2": [
+      0.1,
+      0.0,
+      0.8,
+      0.86
+     ],
+     "sang": 0.95
+    },
+    "bo_cuc": "E",
+    "vat": [
+     {
+      "vien": 10,
+      "loai": "vat_that",
+      "src": "vai_o.png",
+      "x": 760,
+      "y": 660,
+      "w": 560,
+      "vao": -1,
+      "tu": "nay",
+      "goc": 6,
+      "mau_goc": true
+     },
+     {
+      "loai": "giay_co",
+      "co_quan": "Tòa án chung Liên minh châu Âu",
+      "tieu_de": "Phán quyết",
+      "so": "T-359/12",
+      "dong": [
+       [
+        "Ngày",
+        "21/4/2015"
+       ],
+       [
+        "Mẫu đăng ký",
+        "Ô vuông nâu be"
+       ],
+       [
+        "Kết quả",
+        "Giữ quyết định hủy"
+       ],
+       [
+        "Phạm vi",
+        "Nhãn hiệu toàn EU"
+       ]
+      ],
+      "x": 420,
+      "y": 850,
+      "w": 640,
+      "vao": "@tòa",
+      "tu": "tay",
+      "goc": -3,
+      "tay_x": 270,
+      "tay_y": 120
+     },
+     {
+      "loai": "moc",
+      "x": 628,
+      "y": 1232,
+      "r": 100,
+      "chu": "21/4\n2015",
+      "vong_tren": "Hồ sơ vụ T-359/12",
+      "vong_duoi": "Minh họa",
+      "vao": "@nói",
+      "tu": "dap",
+      "goc": -14
+     },
+     {
+      "loai": "sap",
+      "x": 225,
+      "y": 1285,
+      "r": 76,
+      "chu": "§",
+      "vao": "@thẳng",
+      "tu": "dap",
+      "goc": 8
+     }
+    ],
+    "nguon": "Hình minh họa theo phán quyết T-359/12, ngày 21/4/2015. Ảnh: Cédric Puisney, CC BY 2.0"
+   }
+  },
+  {
+   "loi": "ô vuông xen màu quen quá rồi, không giữ làm nhãn hiệu độc quyền trên toàn châu Âu được.",
+   "loai": "cat_giay",
+   "ghi": "Vải ô vuông bị gạch, dấu KHÔNG ĐƯỢC ĐỘC QUYỀN",
+   "spec": {
+    "tieu_de": "Không được độc quyền",
+    "nen_anh": {
+     "src": "toa_eu.jpg",
+     "src2": "toa_eu.jpg",
+     "cat": [
+      0,
+      0,
+      1,
+      0.6
+     ],
+     "cat2": [
+      0.1,
+      0.0,
+      0.8,
+      0.86
+     ],
+     "lat": 1,
+     "sang": 0.95
+    },
+    "bo_cuc": "H",
+    "vat": [
+     {
+      "loai": "giay_co",
+      "co_quan": "Tòa án chung Liên minh châu Âu",
+      "tieu_de": "Phán quyết",
+      "so": "T-359/12",
+      "dong": [
+       [
+        "Ngày",
+        "21/4/2015"
+       ],
+       [
+        "Mẫu đăng ký",
+        "Ô vuông nâu be"
+       ],
+       [
+        "Kết quả",
+        "Giữ quyết định hủy"
+       ],
+       [
+        "Phạm vi",
+        "Nhãn hiệu toàn EU"
+       ]
+      ],
+      "x": 720,
+      "y": 700,
+      "w": 560,
+      "vao": -1,
+      "goc": 5
+     },
+     {
+      "vien": 10,
+      "loai": "vat_that",
+      "src": "vai_o.png",
+      "x": 440,
+      "y": 880,
+      "w": 660,
+      "vao": -1,
+      "tu": "nay",
+      "goc": -4,
+      "mau_goc": true
+     },
+     {
+      "loai": "dau",
+      "chu": "Không được\nđộc quyền",
+      "x": 540,
+      "y": 900,
+      "co": 108,
+      "vao": "@không",
+      "goc": -7,
+      "tu": "dap"
+     },
+     {
+      "loai": "nhan",
+      "chu": "Trên toàn châu Âu",
+      "x": 560,
+      "y": 1240,
+      "co": 62,
+      "mau": "xanh",
+      "vao": "@trên",
+      "goc": 2,
+      "tu": "nay"
+     }
+    ],
+    "nguon": "Hình minh họa theo phán quyết T-359/12, ngày 21/4/2015. Ảnh: Cédric Puisney, CC BY 2.0",
+    "mau": [
+     "nau",
+     "kem",
+     "dem"
+    ]
+   }
+  },
+  {
+   "loi": "Làm nghề da, Nhạn để ý chỗ này.",
+   "loai": "nhan",
+   "lip": "L2",
+   "ghi": "Chị Nhạn khung rộng, hai túi da trước mặt",
+   "che": 178,
+   "z": [
+    1.0,
+    1.018
+   ]
+  },
+  {
+   "loi": "Thứ nổi tiếng nhất trên chiếc túi ấy là vải, không phải da.",
+   "loai": "nhan",
+   "lip": "L2",
+   "ghi": "Vẫn cú máy đó; hai nhãn VẢI và DA hai bên vai",
+   "lop": {
+    "vat": [
+     {
+      "loai": "nhan",
+      "chu": "Vải",
+      "x": 185,
+      "y": 690,
+      "co": 92,
+      "mau": "vang",
+      "vao": "@vải",
+      "goc": -4,
+      "tu": "nay"
+     },
+     {
+      "loai": "nhan",
+      "chu": "Da",
+      "x": 895,
+      "y": 690,
+      "co": 92,
+      "mau": "kem",
+      "vao": "@không",
+      "goc": 4,
+      "tu": "nay"
+     },
+     {
+      "loai": "but",
+      "kieu": "gach",
+      "x": 895,
+      "y": 690,
+      "w": 200,
+      "h": 52,
+      "vao": "@không+0.25"
+     }
+    ]
+   },
+   "che": 178,
+   "z": [
+    1.018,
+    1.045
+   ]
+  },
+  {
+   "loi": "Mà hoa văn thì in theo được,",
+   "loai": "that",
+   "src": "source-goc/kho-broll-cat-san/07_dap-van-khac-ep-khuon/can-canh__da-bo-tron-moc-nau-bo__dap-van__2.2s__fp28_ca2s00.mp4",
+   "tai": 0,
+   "ghi": "Dập vân hoa lên da"
+  },
+  {
+   "loi": "còn mép viền với đường chỉ",
+   "loai": "that",
+   "src": "source-goc/kho-broll-cat-san/05_cha-canh-son-danh-bong/can-canh__da-bo-hat-do-ruou-cam__cha-canh__3.4s__fp28_c52s00.mp4",
+   "tai": 0,
+   "ghi": "Siêu cận mép da đang sơn cạnh"
+  },
+  {
+   "loi": "mới lộ tay người làm.",
+   "loai": "that",
+   "src": "source-goc/kho-broll-cat-san/04_khau-tay-2-kim/can-canh__da-bo-tron-moc-nau-dam__khau-2-kim__5.0s__fp28_b04s13.mp4",
+   "tai": 1.0,
+   "ghi": "Khâu yên ngựa hai kim, kéo chỉ, quay chậm",
+   "cham": 1.6
+  },
+  {
+   "loi": "Cầm một chiếc túi lên, mọi người nhìn hoa văn trước,",
+   "loai": "that",
+   "src": "source-goc/hang-ton/TX033/nauddo_13-3.mp4",
+   "tai": 3.0,
+   "ghi": "Toàn khung túi TX033 của nhà, câu hỏi bắt đầu"
+  },
+  {
+   "loi": "hay nhìn đường chỉ trước?",
+   "loai": "nhan",
+   "lip": "L3",
+   "ghi": "Chia đôi: trên túi TX033, dưới chị Nhạn cận vai hỏi",
+   "y0": 60,
+   "z": [
+    1.0,
+    1.012
+   ],
+   "tren": {
+    "src": "source-goc/hang-ton/TX033/nauddo_13-3.mp4",
+    "tai": 5.25,
+    "tam": 0.5
+   },
+   "vang": true,
+   "lop": {
+    "vat": [],
+    "manh": [
+     {
+      "mau": "kem",
+      "x": 540,
+      "y": 722,
+      "w": 1200,
+      "h": 46,
+      "goc": -0.6
+     }
+    ]
+   }
+  },
+  {
+   "loi": "Tập sau: Chanel. Hai chữ C ai cũng biết, mà chẳng ai dám chắc nó từ đâu ra.",
+   "loai": "nhan",
+   "lip": "L3",
+   "ghi": "Chia đôi: trên thẻ TẬP SAU CHANEL, dưới chị Nhạn chốt",
+   "lop": {
+    "tieu_de": "Tập sau: Chanel",
+    "tieu_de_mau": "do",
+    "vat": [
+     {
+      "loai": "vat_that",
+      "src": "tui_co.png",
+      "x": 540,
+      "y": 540,
+      "w": 330,
+      "vao": -1,
+      "tu": "nay",
+      "goc": -2,
+      "mau_goc": true
+     },
+     {
+      "loai": "chu_cat",
+      "chu": "C",
+      "x": 230,
+      "y": 470,
+      "co": 300,
+      "mau": "dem",
+      "vao": -1,
+      "tu": "trai",
+      "goc": -6
+     },
+     {
+      "loai": "chu_cat",
+      "chu": "C",
+      "x": 850,
+      "y": 470,
+      "co": 300,
+      "mau": "dem",
+      "vao": "@Chanel+0.1",
+      "tu": "phai",
+      "goc": 6
+     },
+     {
+      "loai": "chu_cat",
+      "chu": "?",
+      "x": 700,
+      "y": 590,
+      "co": 250,
+      "mau": "do",
+      "vao": "@chẳng",
+      "tu": "dap",
+      "goc": 8
+     }
+    ],
+    "nguon": "Hình minh họa, không phải mẫu của hãng",
+    "manh": [
+     {
+      "mau": "kem",
+      "x": 540,
+      "y": 722,
+      "w": 1200,
+      "h": 46,
+      "goc": -0.6
+     }
+    ]
+   },
+   "y0": 60,
+   "z": [
+    1.012,
+    1.05
+   ],
+   "tren": {
+    "src": "_shared/motion-templates/cat-giay/tu-lieu/dai_lo_montmartre.jpg",
+    "tai": 0,
+    "tam": 0.4
+   }
+  }
+ ],
+ "claims": [
+  {
+   "text": "Họa tiết chữ cái và hoa ra đời 1896, do Georges, nhằm chống nhái",
+   "type": "fact",
+   "status": "verified",
+   "source_refs": [
+    "S1",
+    "S2",
+    "S3"
+   ]
+  },
+  {
+   "text": "Tên hãng vẫn thuộc nhóm bị làm giả nhiều nhất",
+   "type": "fact",
+   "status": "verified_theo_Quartz_dan_WCO",
+   "source_refs": [
+    "S2"
+   ]
+  },
+  {
+   "text": "Rương nắp cong để nước mưa trôi; nắp phẳng xếp chồng được; cuối những năm 1850",
+   "type": "fact",
+   "status": "verified_moc_nam_lech_1858_1860",
+   "source_refs": [
+    "S1",
+    "S2",
+    "S4"
+   ]
+  },
+  {
+   "text": "Đổi sang vải kẻ sọc, rồi vải ô vuông ghi tên hãng năm 1888",
+   "type": "fact",
+   "status": "verified",
+   "source_refs": [
+    "S1",
+    "S2"
+   ]
+  },
+  {
+   "text": "Tòa án chung EU 21/4/2015 giữ quyết định hủy nhãn hiệu ô vuông cho cả khối",
+   "type": "fact",
+   "status": "verified_ban_an",
+   "source_refs": [
+    "S5"
+   ]
+  },
+  {
+   "text": "Vải nổi tiếng hơn da; mép viền và đường chỉ mới lộ tay nghề",
+   "type": "nhan_opinion",
+   "status": "cho_hua_duyet",
+   "source_refs": [
+    "S6"
+   ]
+  }
+ ]
+}

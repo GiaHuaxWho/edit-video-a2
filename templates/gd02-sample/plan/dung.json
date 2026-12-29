@@ -1,0 +1,55 @@
+{
+ "slug": "lv_hoa_tiet_chong_nhai",
+ "prefix": "kenh_nhan3_a2",
+ "phr": "Họa tiết này|sinh ra để|*chống hàng nhái.*|Vậy mà tới giờ,|cái tên in trên đó|vẫn nằm trong nhóm|*bị làm giả*|*nhiều nhất* thế giới.|\nParis, cuối những|*năm 1850.*|Rương đi đường hồi đó|*nắp cong,*|cho nước mưa|trôi xuống.|Khổ nỗi nắp cong|thì *không chồng*|lên nhau được.|Louis Vuitton|làm chiếc rương|*nắp phẳng,*|bọc vải *chống nước,*|xếp mấy tầng|trên tàu *vẫn gọn.*|\nBán chạy thì|*bị nhái.*|Hãng đổi sang|vải *kẻ sọc.*|*Vẫn bị nhái.*|Năm 1888,|đổi sang vải *ô vuông,*|ghi luôn *tên hãng*|vào trong.|*Vẫn chưa yên.*|\nLouis mất,|con trai là *Georges*|làm tiếp.|Năm *1896,*|ông rải *hai chữ cái*|đầu tên cha|lên khắp mặt vải,|xen với hoa bốn cánh.|Ai muốn nhái|thì phải nhái|luôn cả *cái tên.*|\nCòn mẫu ô vuông kia|thì sao?|Năm 2015,|*tòa án châu Âu*|nói thẳng:|ô vuông xen màu|*quen quá rồi,*|không giữ làm|nhãn hiệu *độc quyền*|trên toàn châu Âu được.|\nLàm nghề da,|Nhạn để ý *chỗ này.*|Thứ nổi tiếng nhất|trên chiếc túi ấy|là *vải,*|*không phải da.*|Mà hoa văn|thì *in theo được,*|còn *mép viền*|với *đường chỉ*|mới lộ tay người làm.|\nCầm một chiếc|túi lên,|mọi người nhìn|hoa văn trước,|hay nhìn|đường chỉ trước?|\nTập sau: *Chanel.*|*Hai chữ C*|ai cũng biết,|mà chẳng ai dám chắc|nó *từ đâu ra.*",
+ "cta": [
+  65,
+  6
+ ],
+ "bgm": "buon-tram-lang/buon_liberation-epic-emotional_63bpm.mp3",
+ "bgm_ss": 23.4,
+ "bgm_lu": 15,
+ "nhac_thu": [
+  [
+   "buon-tram-lang/buon_tram-am-ke-chuyen_74bpm.mp3",
+   0
+  ],
+  [
+   "buon-tram-lang/buon_sau-lang-bass-am_70bpm.mp3",
+   0
+  ],
+  [
+   "buon-tram-lang/buon_nhe-sau-lang_74bpm.mp3",
+   0
+  ],
+  [
+   "buon-tram-lang/buon_em-diu-chiem-nghiem_65bpm.mp3",
+   0
+  ],
+  [
+   "buon-tram-lang/buon_tram-nhip-cham_70bpm.mp3",
+   0
+  ]
+ ],
+ "thumb": {
+  "canh": 2,
+  "giay": 2.9,
+  "crop": "1080:893:0:400",
+  "title": "HỌA TIẾT SINH RA ĐỂ CHỐNG NHÁI",
+  "fs": 66,
+  "pose": "m1"
+ },
+ "meta": {
+  "title": "Họa tiết sinh ra để chống nhái, giờ bị nhái nhiều nhất",
+  "channel": "kenh-nhan-3",
+  "product_code": "TX033",
+  "series": "Ghiền Đồ Da, tập 2"
+ },
+ "phu_de": "tap_chi",
+ "vip": true,
+ "twist": [
+  "Vậy mà",
+  "Năm 2015,",
+  "Làm nghề da,"
+ ]
+}

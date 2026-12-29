@@ -1,0 +1,15 @@
+{
+ "mo_ta": "Clip nguồn lipsync chị Nhạn đã được chủ kênh duyệt bằng mắt (29/12/2026). bo A và bo B khác áo, màu tóc: KHÔNG trộn trong một bài. Thêm clip mới chỉ khi chủ kênh đã duyệt. file tính từ lipsync_bank trong kit.config.json.",
+ "clips": [
+  {"id": "noi_thich-loai-da-nay", "so": 1, "bo": "A", "file": "noi_thich-loai-da-nay.mp4", "w": 1080, "h": 1920, "dur": 4.55, "xoay": "", "noi_lien": [0.0, 3.6], "micro": "không", "hop": "Nhịp 1"},
+  {"id": "noi_doan-duoc-khong", "so": 2, "bo": "A", "file": "noi_doan-duoc-khong.mp4", "w": 1080, "h": 1920, "dur": 6.55, "xoay": "", "noi_lien": [0.0, 6.5], "micro": "không", "hop": "Nhịp 2, 3", "luu_y": "hai túi trên bàn: khung rộng 0,92 thấy đủ, hoặc cắt hẳn ra ngoài"},
+  {"id": "noi_cung-binh-luan", "so": 3, "bo": "A", "file": "noi_cung-binh-luan.mp4", "w": 1080, "h": 1920, "dur": 2.88, "xoay": "", "noi_lien": [0.1, 2.8], "micro": "không", "hop": "quá ngắn, dự phòng"},
+  {"id": "kb_C0020", "so": 4, "bo": "B", "file": "kb_C0020.MP4", "w": 3840, "h": 2160, "dur": 6.51, "xoay": "transpose=1", "noi_lien": [0.1, 5.2], "micro": "lộ", "hop": "Nhịp 2"},
+  {"id": "kb_C0030", "so": 5, "bo": "B", "file": "kb_C0030.MP4", "w": 3840, "h": 2160, "dur": 7.51, "xoay": "transpose=1", "noi_lien": [1.1, 5.0], "micro": "lộ", "hop": "Nhịp 1"},
+  {"id": "kb_C0016", "so": 6, "bo": "B", "file": "kb_C0016.MP4", "w": 3840, "h": 2160, "dur": 10.01, "xoay": "transpose=1", "noi_lien": [0.6, 4.0], "micro": "lộ", "hop": "Nhịp 1", "luu_y": "tay cầm túi trắng vân cá sấu"},
+  {"id": "kb_C0050", "so": 7, "bo": "B", "file": "kb_C0050.MP4", "w": 3840, "h": 2160, "dur": 5.51, "xoay": "transpose=1", "noi_lien": [0.1, 4.1], "micro": "tay che", "hop": "Nhịp 1"},
+  {"id": "kb_C0029", "so": 8, "bo": "B", "file": "kb_C0029.MP4", "w": 3840, "h": 2160, "dur": 6.01, "xoay": "transpose=1", "noi_lien": [0.1, 4.0], "micro": "lộ", "hop": "Nhịp 1"}
+ ],
+ "loai_bo": ["kb_C0024_6", "noi_gioi-thieu-19s", "kb_C0056", "kb_C0024_5", "kb_C0024_17", "kb_C0024_18", "kb_C0024_19", "kb_C0045", "kb_C0022", "kb_C0021", "kb_C0055", "kb_C0015"],
+ "chua_xep": ["kb_C0048"]
+}
