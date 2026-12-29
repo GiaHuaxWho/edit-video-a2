@@ -450,9 +450,20 @@
    "loai": "that",
    "src": "source-goc/kho-broll-cat-san/02_lang-dan-boi-keo/trung-canh__da-bo-hat-nau-dam__lang-dan__5.0s__fp28_c76s01.mp4",
    "tai": 0.3,
-   "ghi": "Trải tấm lót, miết phẳng mặt da",
+   "ghi": "Tấm vải mộc chống nước phủ lên bàn cắt, rương nắp phẳng bên cạnh",
    "lop": {
     "vat": [
+     {
+      "loai": "vat_that",
+      "src": "vai_chong_nuoc.png",
+      "x": 400,
+      "y": 800,
+      "w": 660,
+      "vao": -1,
+      "tu": "nay",
+      "goc": -3,
+      "mau_goc": true
+     },
      {
       "loai": "vat_that",
       "src": "ruong_tron.png",
@@ -695,19 +706,20 @@
      {
       "loai": "vat_that",
       "src": "kinh_lup_ten.png",
-      "x": 760,
-      "y": 1080,
-      "w": 460,
+      "x": 640,
+      "y": 930,
+      "w": 640,
       "vao": "@tên",
       "tu": "phai",
-      "goc": 0,
-      "mau_goc": true
+      "goc": -4,
+      "mau_goc": true,
+      "vien": 0
      },
      {
       "loai": "dau",
       "chu": "Vẫn chưa yên",
-      "x": 430,
-      "y": 1240,
+      "x": 400,
+      "y": 1255,
       "co": 104,
       "vao": "@Vẫn",
       "goc": -7,

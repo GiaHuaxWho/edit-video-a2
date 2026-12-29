@@ -14,8 +14,10 @@ Mọi lệnh chạy từ gốc repo. `<dự án>` là thư mục của tập, vd
 4. Không logo, họa tiết thật, ảnh sản phẩm của hãng. Không vẽ hai chữ C lồng nhau. Không dáng túi Birkin, Kelly. Không giá, không khuyến mãi. Không chê hãng, không nói túi nhà giống hãng.
 5. Không in lên hình chữ "minh họa", "không phải mẫu của hãng", "Nguồn: ...", "Ảnh: ...", kể cả dòng ghi công ở góc. Nguồn và giấy phép ghi ở `script/so_lieu_nguon.md` và `NGUON_ANH.md` của kho tư liệu (đúng cột "Tác giả", "Giấy phép"). Dùng ảnh CC BY, CC BY-SA thì phải có `script/ghi_cong_anh.txt` ghi tác giả và giấy phép, để chủ kênh dán vào mô tả lúc đăng.
 6. Lipsync **chỉ** lấy từ đúng 4 video trong `source-goc/drive-nhan-lipsync/chuan-duy-nhat/` (Drive `(link xin chủ kênh)`), xem bảng Bộ Clip Vàng. Mọi nguồn khác bị `validate` chặn.
+   Clip `c Nhan noi.mp4` lộ micro cài áo: sau khi lipsync, xóa bằng `engine/xoa_mic.py` rồi mở ảnh `--thu` ra nhìn.
 7. Lệnh báo `[FAIL]` thì sửa JSON theo dòng `SỬA:`. Không sửa code để lách. Không bịa số liệu, tên file, kết quả.
-8. Không in, không ghi khóa API hay nội dung `.env` ra bất cứ đâu.
+8. Vật ghép hoặc vẽ (kính lúp, thùng, máy, tấm da...) phải **nhận ra ngay** ở cỡ thật. Có ảnh thật thì dùng ảnh thật. Trước khi gửi xem trước, mở từng cảnh ở cỡ lớn và gọi tên vật; phải đoán thì làm lại. Kính lúp chỉ tạo bằng `engine/cat-giay/cong-cu/kinh_lup.py`, đặt `vien: 0`.
+9. Không in, không ghi khóa API hay nội dung `.env` ra bất cứ đâu.
 
 ## 1. Khởi động
 

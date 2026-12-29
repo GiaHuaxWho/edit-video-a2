@@ -47,4 +47,5 @@
 | vai_* | Mặt vải dựng bằng `cong-cu/boc_vai.py`; hoa văn cố ý khác mẫu của hãng |
 | phan, nuoc_hoa, son, ma_hong, tui_co, kinh_lup, dui_chi, ruong_nap_cong_mh, tay_dat | Ảnh AI tạo (Codex, 29/12), không có nhãn hiệu. KHÔNG gọi là ảnh tư liệu |
 | kinh_lup_ten, kinh_lup_khoa, kinh_lup_cham, kinh_lup_hoi | `cong-cu/kinh_lup.py` lồng hình phóng to vào mặt kính |
+| vai_chong_nuoc | Vẽ bằng code: vải bố có giọt nước đọng (từ vai_tron.png) |
 | da_that_vpc.jpg | Cắt từ clip túi TX033 của nhà |
