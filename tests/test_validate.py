@@ -14,7 +14,7 @@ def chep(ten):
         if f.exists(): shutil.copy2(f,P/f.relative_to(NEN))
     return P
 class Bo:   # J.canh, J.dung, J.lip sửa thẳng; tho[file]=chuỗi ghi nguyên
-    def __init__(s,P): s.P=P;s.canh,s.dung,s.lip=[json.loads((P/f'plan/{k}.json').read_text(encoding='utf8')) for k in('canh','dung','lip')];s.C=s.canh['canh'];s.tho={}
+    def __init__(s,P): s.P=P;s.canh,s.dung,s.lip=[json.loads((P/f'plan/{k}.json').read_text(encoding='utf8')) for k in('canh','dung','lip')];s.C=s.canh['canh'];s.tho={};s.dung.pop('am_giu',None)   # nền tạm không chép video của bản cũ
     def loai(s,l,**k): return next(c for c in s.C if c['loai']==l and all(x in c for x in k.get('co',())))
     def vat(s,f=lambda v:True): return next(v for c in s.C if c['loai']=='cat_giay' for v in c['spec']['vat'] if f(v))
     def ghi(s):
@@ -84,10 +84,14 @@ ca('đoạn 9 giây',5,'L2 dài 9.00s')(lambda b:dat(b.lip['L2'],t=[b.lip['L2'][
 ca('cham 0,9',5,'tốc độ nguồn 0.9 ')(lambda b:dat(b.lip['L1'],cham=.9))
 ca('khung 0,6',5,'khung lấy 0.6')(lambda b:b.lip['L1']['khung'].__setitem__(2,.6))
 ca('khung 1,0',5,'khung lấy 1.0')(lambda b:b.lip['L1']['khung'].__setitem__(2,1.0))
-ca('trộn Bộ A + B',5,'TRỘN HAI BỘ')(lambda b:dat(b.lip['L1'],clip='kb_C0030',tai=1.1))
+ca('trộn Bộ A + C',5,'TRỘN HAI BỘ')(lambda b:(dat(b.lip['L1'],clip='noi_gioi-thieu-19s',tai=0),dat(b.lip['L2'],clip='noi_doan-duoc-khong',tai=0)))
+ca('clip Bộ B cũ',5,'đã bị chủ kênh LOẠI')(lambda b:dat(b.lip['L1'],clip='kb_C0030',tai=1.1))
+for i,(x,m) in enumerate({'source-goc/drive-nhan-lipsync/_cu/kb_C0020.MP4':'LOẠI','D:\\\\kho\\\\kb_C0016.MP4':'LOẠI','kb_C0050.MP4':'LOẠI','D:/kho/2-31.mov':'phải ghi mã','2-29.mov':'phải ghi mã','2-34':'chưa được duyệt'}.items()): ca(f'clip ngoài 4 video {i+1}: {x}',5,m)(lambda b,x=x:dat(b.lip['L1'],clip=x))
+ca('lén thêm đường dẫn cạnh clip',5,'trỏ tới file')(lambda b:dat(b.lip['L1'],file='D:/kho/kb_C0020.MP4'))
+ca('clip kb_C không có trong danh sách',5,'đã bị chủ kênh LOẠI')(lambda b:dat(b.lip['L1'],clip='kb_C0099'))
 ca('clip bị loại',5,'đã bị chủ kênh LOẠI')(lambda b:dat(b.lip['L1'],clip='kb_C0056'))
 ca('clip lạ',5,'chưa được duyệt')(lambda b:dat(b.lip['L1'],clip='clip_moi'))
-ca('clip nguồn ngắn',5,'đoạn này cần tới giây')(lambda b:dat(b.lip['L1'],tai=3))
+ca('clip nguồn ngắn',5,'đoạn này cần tới giây')(lambda b:dat(b.lip['L1'],clip='noi_thich-loai-da-nay',tai=3))
 ca('cảnh gọi đoạn không có',5,'lip.json không có')(lambda b:dat(b.loai('nhan'),lip='L9'))
 ca('t không phủ cảnh',5,'chỉ phủ',can_giong=True)(lambda b:dat(b.lip['L2'],t=[x+2 for x in b.lip['L2']['t']]))
 ca('t trễ 0,3 giây',5,'chỉ phủ',can_giong=True)(lambda b:dat(b.lip['L2'],t=[b.lip['L2']['t'][0]+.4,b.lip['L2']['t'][1]]))
@@ -112,6 +116,30 @@ ca('phr cụm rỗng',7,'cụm rỗng')(lambda b:dat(b.dung,phr=b.dung['phr']+'|
 def _(b):
     p=b.dung['phr'].replace('*','').replace('\n','').split('|');w=' '.join(p).split();b.dung['phr']='|'.join(['*'+' '.join(w[:6])+'*']+[' '.join(w[i:i+4]) for i in range(6,len(w),4)]);b.dung['cta']=[0,0]
 ca('cta vượt',7,'"cta" = [900, 6]')(lambda b:dat(b.dung,cta=[900,6]))
+# luật 8
+def cc(b,file=None,**k):   # một cảnh dùng ảnh nền CC BY, ghi công kiểu này hoặc kiểu kia
+    b.loai('cat_giay')['spec'].update(nen_anh={'src':'toa_eu.jpg'},**k);b.tho['script/ghi_cong_anh.txt']=file or ''
+moc_=lambda b,x:b.loai('cat_giay')['spec']['vat'].append({'loai':'moc','chu':'2015','vong_tren':'Tòa','vong_duoi':x,'x':500,'y':900})
+ca('nhãn không phải mẫu của hãng',8,'nhãn không được in')(lambda b:dat(b.loai('cat_giay')['spec'],tieu_de='KHÔNG PHẢI MẪU CỦA HÃNG'))
+ca('nhãn minh họa trên mộc',8,'"Minh họa"')(lambda b:moc_(b,'Minh họa'))
+ca('nhãn minh hoạ kiểu bỏ dấu cũ',8,'nhãn không được in')(lambda b:dat(b.loai('cat_giay')['spec'],tieu_de='Hình minh hoạ'))
+ca('dòng ảnh tự in bằng nhãn',8,'nhãn không được in')(lambda b:b.loai('cat_giay')['spec']['vat'].append({'loai':'nhan','chu':'Ảnh: Cédric Puisney, CC BY 2.0','x':300,'y':1300}))
+ca('nguon cũ chỉ nhắc',8,'không in lên hình nữa',muc='WARN')(lambda b:dat(b.loai('cat_giay')['spec'],nguon='Nguồn hãng. Hình minh họa'))
+ca('nguon cũ không FAIL',8,'',muc='SACH')(lambda b:dat(b.loai('cat_giay')['spec'],nguon='Nguồn hãng. Hình minh họa'))
+ca('CC BY thiếu file ghi công',8,'chưa ghi công tác giả Cédric Puisney')(lambda b:cc(b))
+ca('CC BY ghi trong nguon không tính',8,'chưa ghi công')(lambda b:cc(b,nguon='Ảnh: Cédric Puisney, CC BY 2.0'))
+ca('CC BY thiếu giấy phép',8,'chưa ghi công')(lambda b:cc(b,'Ảnh: Cédric Puisney'))
+ca('CC BY ghi trong file mô tả',8,'chưa ghi công tác giả Cédric Puisney',muc='SACH')(lambda b:cc(b,'Ảnh tòa án: Cédric Puisney (CC BY 2.0)'))
+# nguồn hình
+ca('cắt nhỏ hơn 1080',4,'chỉ còn 600 px',muc='WARN')(lambda b:dat(b.loai('that'),crop='600:1067:0:0'))
+# đuôi hình, cỡ phụ đề
+ca('duoi là chuỗi',1,'"duoi" phải là số')(lambda b:dat(b.dung,duoi='1'))
+ca('co_phu_de quá lớn',1,'"co_phu_de" = 3')(lambda b:dat(b.dung,co_phu_de=3))
+ca('quên mờ dần cuối bài',7,'chưa mờ dần',muc='WARN')(lambda b:b.dung.pop('mo_ra',None))
+ca('mo_ra dài hơn duoi',7,'mờ cả lúc',muc='WARN')(lambda b:dat(b.dung,duoi=1,mo_ra=2))
+ca('am_giu không có file',4,'"am_giu"')(lambda b:dat(b.dung,am_giu='work/khong_co.mp4'))
+ca('phu_de_kieu sai',1,'"phu_de_kieu" sai khuôn')(lambda b:dat(b.dung,phu_de_kieu={'co':'0,8'}))
+ca('duoi dài hơn hình lipsync',5,'cảnh cuối còn hình',can_giong=True)(lambda b:dat(b.dung,duoi=3.5))
 # kiểu dữ liệu bậy của model yếu
 ca('canh là chuỗi',1,'"canh" phải là danh sách')(lambda b:dat(b.canh,canh='cảnh 1, cảnh 2'))
 ca('canh.json là mảng',1,'phải là một object')(lambda b:b.tho.update({'plan/canh.json':'[1,2]'}))
@@ -158,6 +186,7 @@ def chay(x):
     if ten=='nền': return ten,not F,'; '.join(q['loi'] for q in F)[:300]
     if IN==ten: print(f'--- {ten}');VP.kiem(P)
     if v: return ten,False,'rơi vào lưới đỡ cuối: '+v[0]['loi']
+    if muc=='SACH': t=[q['loi'] for q in F if chu in q['loi']];return ten,not t,'; '.join(t)[:300]
     t=[q for q in L if q['muc']==muc and q['luat']==luat and chu in q['loi']]
     return ten,bool(t),'' if t else f'chờ luật {luat} "{chu}", nhận: '+' | '.join(f"{q['luat']} {q['loi'][:90]}" for q in F[:4])
 if __name__=='__main__':

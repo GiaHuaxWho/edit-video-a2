@@ -1,6 +1,11 @@
 """Phụ đề tạp chí: đọc cụm chữ có đánh dấu *từ khóa* và mốc từng chữ (words_timed.json / work/align/words.json).
 cụm: 'Họa tiết này|sinh ra để|*chống hàng nhái.*' ; từ khóa bật nền vàng kim đúng lúc đọc tới. Trả về [{a,b,v,tu:[{c,t,n}]}], giây toàn bài."""
 import re,json,pathlib
+CO=.78;DEM='8px 16px 10px'   # chuẩn 29/12: chữ 48,4 px, câu hỏi 59,3 px (cỡ gốc 62 và 76); DEM là px thật trên hình, không nhân với CO
+def kieu(K):   # "phu_de_kieu" gửi cho canh.js. dung.json ghi gọn "co_phu_de": 0.8, hoặc "phu_de_kieu": {"co":..,"dem":..}; "cu" là kiểu to trước 29/12
+    k=K.get('phu_de_kieu')
+    if k=='cu' and 'co_phu_de' not in K: return k
+    return {'co':CO,'dem':DEM,**(k if isinstance(k,dict) else {}),**({'co':K['co_phu_de']} if 'co_phu_de' in K else {})}
 def doc_words(p):   # nhận cả [{word,start,end}] lẫn {"words":[{text|word,start,end}]}
     j=json.loads(pathlib.Path(p).read_text(encoding='utf8'));j=j if isinstance(j,list) else j.get('words') or j['items'];return [{'word':x.get('word') or x.get('text'),'start':float(x['start']),'end':float(x['end'])} for x in j]
 sach=lambda s:s.replace('*','')

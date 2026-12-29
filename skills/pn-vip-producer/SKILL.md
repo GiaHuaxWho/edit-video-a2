@@ -12,9 +12,10 @@ Mọi lệnh chạy từ gốc repo. `<dự án>` là thư mục của tập, vd
 2. `--da-duyet` chỉ được thêm khi chủ kênh **đã trả lời đồng ý** trong cuộc trò chuyện này. Không tự gật thay.
 3. Không gửi Telegram, không đăng bài, trừ khi chủ kênh ra lệnh riêng.
 4. Không logo, họa tiết thật, ảnh sản phẩm của hãng. Không vẽ hai chữ C lồng nhau. Không dáng túi Birkin, Kelly. Không giá, không khuyến mãi. Không chê hãng, không nói túi nhà giống hãng.
-5. Ảnh CC BY, CC BY-SA phải hiện tên tác giả và giấy phép trong `nguon`. Ảnh mới ghi vào `engine/cat-giay/tu-lieu/NGUON_ANH.md`. Đồ vẽ hoặc AI tạo ghi "minh họa".
-6. Lệnh báo `[FAIL]` thì sửa JSON theo dòng `SỬA:`. Không sửa code để lách. Không bịa số liệu, tên file, kết quả.
-7. Không in, không ghi khóa API hay nội dung `.env` ra bất cứ đâu.
+5. Không in lên hình chữ "minh họa", "không phải mẫu của hãng", "Nguồn: ...", "Ảnh: ...", kể cả dòng ghi công ở góc. Nguồn và giấy phép ghi ở `script/so_lieu_nguon.md` và `NGUON_ANH.md` của kho tư liệu (đúng cột "Tác giả", "Giấy phép"). Dùng ảnh CC BY, CC BY-SA thì phải có `script/ghi_cong_anh.txt` ghi tác giả và giấy phép, để chủ kênh dán vào mô tả lúc đăng.
+6. Lipsync **chỉ** lấy từ đúng 4 video trong `source-goc/drive-nhan-lipsync/chuan-duy-nhat/` (Drive `(link xin chủ kênh)`), xem bảng Bộ Clip Vàng. Mọi nguồn khác bị `validate` chặn.
+7. Lệnh báo `[FAIL]` thì sửa JSON theo dòng `SỬA:`. Không sửa code để lách. Không bịa số liệu, tên file, kết quả.
+8. Không in, không ghi khóa API hay nội dung `.env` ra bất cứ đâu.
 
 ## 1. Khởi động
 
@@ -80,6 +81,13 @@ Giao cho Muse mỗi lần một bước, ghi rõ `<dự án>`, lệnh, file cầ
 
 ## 3. Bảng tra nhanh
 
+### Chuẩn hình (chủ kênh chốt 29/12)
+- **Source hình đẹp sẵn trước:** video gốc và kho nhà, dọc 1080×1920 hoặc 4K (B-roll xưởng, túi nhà theo mã, cắt giấy 4 tầng dựng thẳng 1080×1920). Chỉ lấy thêm vài source ngoài thật sự nét. **Cấm** cào hàng chục clip YouTube 1080p ngang rồi cắt, phóng lên 9:16. `validate` nhắc khi clip cắt xong còn dưới 1080 px bề ngang: đổi clip, đừng bỏ qua.
+- **Không chữ thừa.** Phụ đề đã đọc lời rồi: bỏ dải tiêu đề, nhãn phụ chỉ lặp lại lời. Chỉ giữ khi thêm điều lời chưa nói (số năm, tên người trong ảnh) hoặc là điểm nhấn của cú lật.
+- **Phụ đề** một dòng mỗi lúc, cỡ mặc định 0,78, hộp tối gọn, từ khóa vàng. Không cần khai `co_phu_de`.
+- **Kết bài mờ dần 1 đến 2 giây:** `duoi` 1,0 đến 2,0 (giây hình giữ thêm sau tiếng) và `mo_ra` 1,0 đến 2,0, `mo_ra` không dài hơn `duoi`. Cảnh cuối là chị Nhạn thì tăng `du` của đoạn đó cho đủ hình.
+- **Nhắc vật cụ thể thì dùng ảnh thật đúng vật đó** (đúng đời xe, đúng chiếc rương), có giấy phép dùng được. Không thay bằng hình vẽ hay vật na ná. Vẫn theo luật cứng 4: không logo, không ảnh sản phẩm có bản quyền của hãng.
+
 ### `plan/canh.json`
 Bắt buộc ở gốc: `ten`, `job_id`, `claims`, `canh`. Mỗi cảnh có `loi`, `loai`, `ghi`.
 
@@ -88,7 +96,7 @@ Bắt buộc ở gốc: `ten`, `job_id`, `claims`, `canh`. Mỗi cảnh có `loi
 
 | `loai` | Trường cần có |
 |---|---|
-| `cat_giay` | `spec`: `tieu_de`, `nen_anh`, `bo_cuc` (`A` đến `H`) hoặc `manh`, `vat`, `nguon` |
+| `cat_giay` | `spec`: `nen_anh`, `bo_cuc` (`A` đến `H`) hoặc `manh`, `vat`; tùy chọn `tieu_de` |
 | `that` | `src`, `tai` (giây bắt đầu trong clip); tùy chọn `cham` 1 đến 3 (số lớn là quay **chậm hơn**), `lop`, `tieng` |
 | `nhan` | `lip` (`L1`, `L2`, `L3`). Toàn khung: thêm `che` 80 đến 180. Chia đôi: thêm `y0` và `tren` {`src`, `tai`, `tam`} |
 | `so_do` | `spec`: `type`, `cues` (số từ 0 đến 1, là phần của cảnh). Xem `engine/so-do-2d/README.md` |
@@ -108,6 +116,7 @@ Bắt buộc ở gốc: `ten`, `job_id`, `claims`, `canh`. Mỗi cảnh có `loi
 - `cta`: `[cụm bắt đầu, số cụm]`, đếm từ 0, là các cụm câu hỏi hiện chữ vàng lớn.
 - `twist`: 3 cú lật, chép nguyên văn vài chữ đầu câu, kể cả dấu phẩy.
 - `thumb`: `canh` (đếm từ 1), `giay`, `crop` `"rộng:cao:x:y"`, `title`, `pose` (`m1` hoặc `m2`).
+- `duoi`, `mo_ra`: giây hình giữ thêm sau tiếng và giây mờ dần về đen; mẫu để 1,0 và 1,0.
 - Giữ `"vip": true` và `"phu_de": "tap_chi"` cho bài cắt giấy.
 
 ### `plan/lip.json`
@@ -122,19 +131,21 @@ Bắt buộc ở gốc: `ten`, `job_id`, `claims`, `canh`. Mỗi cảnh có `loi
 
 ### Bộ Clip Vàng (chủ kênh chốt 29/12: chỉ 4 video này; không trộn A và C trong một bài vì khác áo)
 
-| Bộ | Clip | Dài | Đoạn nói liền | Hợp |
-|---|---|---|---|---|
-| **A** | `noi_thich-loai-da-nay` | 4,55 s | 0 đến 3,6 | Nhịp 1 |
-| **A** | `noi_doan-duoc-khong` | 6,55 s | 0 đến 6,5 | Nhịp 2, 3 |
-| **A** | `noi_cung-binh-luan` | 2,88 s | 0,1 đến 2,8 | quá ngắn, dự phòng |
-| **C** | `noi_gioi-thieu-19s` (`c Nhan noi.mp4`) | 19,83 s | 4 lần quay, cắt ở 6,73 / 11,33 / 14,03 | Nhịp 1, 2, 3; lộ micro |
+Trong `lip.json` ghi **mã**, không ghi tên file hay đường dẫn.
+
+| Bộ | Mã | File trong `chuan-duy-nhat/` | Dài | Đoạn nói liền | Hợp |
+|---|---|---|---|---|---|
+| **A** | `noi_thich-loai-da-nay` | `Nhạn rất thích loại da này vì.mp4` | 4,55 s | 0 đến 3,6 | Nhịp 1 |
+| **A** | `noi_doan-duoc-khong` | `Anh chị có đoán được.mp4` | 6,55 s | 0 đến 6,5 | Nhịp 2, 3 |
+| **A** | `noi_cung-binh-luan` | `Cùng bình luận chia sẻ với bạn nhé.mp4` | 2,88 s | 0,1 đến 2,8 | quá ngắn, dự phòng |
+| **C** | `noi_gioi-thieu-19s` | `c Nhan noi.mp4` | 19,83 s | 4 lần quay, cắt ở 6,73 / 11,33 / 14,03 | Nhịp 1, 2, 3; lộ micro |
 
 - Đổi nguồn giữa các bài, đừng bài nào cũng `1 - 2 - 2`. Bộ C: mỗi nhịp lấy trọn trong một lần quay khác nhau, khung 0,85.
 - **Cấm:** mọi clip `kb_C*` và mọi video ngoài 4 file trên.
 
 ### Ba câu tự hỏi trước khi báo chủ kênh
 1. **Miệng:** tôi đã mở cả ba ảnh `L*_mieng_8fps.jpg` chưa? Môi khép ở m, b, p, không đứng yên, không méo?
-2. **Hình và chữ:** tôi đã xem hết lưới khung chưa? Không có vật che mặt, chữ sai, chữ bị cắt, logo hãng, dáng Birkin hay Kelly?
+2. **Hình và chữ:** tôi đã xem hết lưới khung chưa? Không có vật che mặt, chữ sai, chữ bị cắt, nhãn "minh họa", chữ thừa, logo hãng, dáng Birkin hay Kelly?
 3. **Máy kiểm:** `validate` 0 `[FAIL]` và `vqc` PASS trên đúng file sắp gửi chưa?
 
 Một câu trả lời "chưa" thì làm tiếp, chưa báo. Báo cáo gồm: đường dẫn file, kết quả lệnh thật, phần còn vướng, câu cần chủ kênh quyết. Việc nào không kiểm được thì nói thẳng là chưa kiểm.

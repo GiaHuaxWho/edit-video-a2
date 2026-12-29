@@ -1,7 +1,7 @@
 """Hàng rào kiểm plan trước khi dựng. python -X utf8 validate_plan.py <thư_mục_dự_án> [--giai-doan bang|day-du] [--json]
   day-du (mặc định): cần đủ plan/canh.json, dung.json, lip.json.   bang: mới làm bảng phân cảnh, chưa có dung.json / lip.json thì chỉ nhắc.
 In [FAIL] / [WARN] kèm file:dòng và cách sửa. Thoát 0 khi không có FAIL. Sửa hết FAIL rồi mới chạy bước sau; đừng sửa code để lách."""
-import json,sys,re,pathlib,subprocess,difflib
+import json,sys,re,pathlib,subprocess,difflib,unicodedata
 from concurrent.futures import ThreadPoolExecutor
 KIT=pathlib.Path(__file__).resolve().parent;sys.path.insert(0,str(KIT/'engine'))
 import cau_hinh as CH
@@ -10,10 +10,39 @@ from bang_canh_uoc import uoc
 LOAI={'nhan','cat_giay','that','so_do'}
 VAT={'vat_that','cat_anh','anh','giay_co','moc','sap','giay','nhan','dau','chu_cat','but','mua','hinh'}
 TU={'trai','phai','tren','duoi','nay','dap','tay'};MAU={'kem','nau','xanh','dem','do','kraft','xam','vang','than'}
-SO_DO={'quiz':'bags question tags labels','xe-lop':'slab cut split top bottom','so-mat-cat':'sections labels measure film bend crack peel','nguong':'zoom ruler mark below grow above source','ba-viec':'rows','rung-vun':'bag peel fall label'}
-SO_DO_CHU={'quiz':('tag question','labels',2),'xe-lop':('top bottom','',0),'so-mat-cat':('film','labels',2),'nguong':('mark below above source','',0),'ba-viec':('question','items',3),'rung-vun':('label','',0)}
+SO_DO={'quiz':'bags question tags labels','xe-lop':'slab cut split top bottom','so-mat-cat':'sections labels measure film bend crack peel','nguong':'zoom ruler mark below grow above','ba-viec':'rows','rung-vun':'bag peel fall label'}
+SO_DO_CHU={'quiz':('tag question','labels',2),'xe-lop':('top bottom','',0),'so-mat-cat':('film','labels',2),'nguong':('mark below above','',0),'ba-viec':('question','items',3),'rung-vun':('label','',0)}
 HINH=set(re.findall(r'^ {2}([A-Za-z_]+):',(CH.ENGINE/'cat-giay/hinh.js').read_text(encoding='utf8').split('H={')[-1],re.M))
 cl=lambda s:re.sub(r'[^\w\s]','',s).upper();so=lambda x:isinstance(x,(int,float)) and not isinstance(x,bool);chu=lambda x:isinstance(x,str) and x.strip()!=''
+BON_VIDEO={'noi_thich-loai-da-nay':'Nhạn rất thích loại da này vì.mp4',
+ 'noi_doan-duoc-khong':'Anh chị có đoán được.mp4',
+ 'noi_cung-binh-luan':'Cùng bình luận chia sẻ với bạn nhé.mp4',
+ 'noi_gioi-thieu-19s':'c Nhan noi.mp4'}   # chủ kênh chốt 29/12: chỉ 4 video trong drive-nhan-lipsync/chuan-duy-nhat; khóa ở đây, sửa kho_clip_vang.json không nới được
+NHAN_CAM=re.compile(r'^(?:nguồn|ảnh)\b[^:]{0,20}:|\bcc[ -]by\b|minh\s+h(?:ọa|oạ|oa)\b|không\s+phải\s+(?:là\s+)?mẫu|không\s+phải[^.]{0,25}(?:của|chính)\s+hãng')   # chủ kênh chốt 29/12: không in lên hình
+gon=lambda x:' '.join(unicodedata.normalize('NFC',x).lower().split())
+def chuoi(x): return [x] if isinstance(x,str) else [z for y in (x.values() if isinstance(x,dict) else x if isinstance(x,list) else ()) for z in chuoi(y)]
+def anh(c):   # mọi ảnh tư liệu một cảnh dùng tới
+    A=[]
+    for ten in('spec','lop'):
+        q=c.get(ten)
+        if not isinstance(q,dict) or c['loai']=='so_do': continue
+        na=q.get('nen_anh') or {};A+=[na.get('src'),na.get('src2')]+[v.get('src') for v in q.get('vat',[])+q.get('manh',[])]+[v.get('phu') for v in q.get('vat',[])]
+        if any(v.get('tu')=='tay' for v in q.get('vat',[])): A.append(q.get('tay','tay_dat.png'))
+    return {a for a in A if a}
+def cc_by():   # {tên file: (tác giả, giấy phép)} của ảnh đòi ghi công, đọc từ các bảng trong NGUON_ANH.md của kit và của kho ảnh đang dùng
+    O={}
+    for f in dict.fromkeys((CH.ENGINE/'cat-giay/tu-lieu/NGUON_ANH.md',CH.TU_LIEU/'NGUON_ANH.md')):
+        if not f.exists(): continue
+        dau=[]
+        for l in f.read_text(encoding='utf-8-sig').splitlines():
+            o=[x.strip() for x in l.strip().strip('|').split('|')] if l.startswith('|') else []
+            if 'File' in o: dau=o
+            if 'File' in o or len(o)!=len(dau) or 'Giấy phép' not in dau: continue
+            q=dict(zip(dau,o));g=re.search(r'CC[ -]BY(?:-[A-Z]{2})*(?: \d\.\d)?',q['Giấy phép']);than=''
+            for a,b in re.findall(r'([\w\-]*)(\.(?:jpe?g|png|webp|mp4|mov))\b',q['File'],re.I):
+                than=a or than;O.pop(than+b,None)
+                if g: O[than+b]=(re.split(r' from | at |[;,(]',q.get('Tác giả',''))[0].strip(),g[0])
+    return O
 class Kiem:
     def __init__(s,P,gd='day-du'): s.P=pathlib.Path(P).resolve();s.gd=gd;s.L=[];s.raw={}
     def bao(s,muc,luat,noi,msg,sua=''):
@@ -177,13 +206,8 @@ class Kiem:
         if not CH.ASSETS.is_dir(): s.fail(4,'kit.config.json',f'không thấy kho media {CH.ASSETS}','chép media theo ASSETS_SYNC.md rồi sửa "assets_root"');return
         V=[]
         for c in C:
-            w=lambda *k:s.dong('plan/canh.json',c['loi'],*k);A=[]
-            for ten in('spec','lop'):
-                q=c.get(ten)
-                if not isinstance(q,dict) or c['loai']=='so_do': continue
-                na=q.get('nen_anh') or {};A+=[na.get('src'),na.get('src2')]+[v.get('src') for v in q.get('vat',[])+q.get('manh',[])]+[v.get('phu') for v in q.get('vat',[])]
-                if any(v.get('tu')=='tay' for v in q.get('vat',[])): A.append(q.get('tay','tay_dat.png'))
-            for a in {a for a in A if a}:
+            w=lambda *k:s.dong('plan/canh.json',c['loi'],*k)
+            for a in anh(c):
                 if not (CH.TU_LIEU/a).exists():
                     g=difflib.get_close_matches(a,[p.name for p in CH.TU_LIEU.glob('*.*')],2,.5);s.fail(4,w(a),f"cảnh {c['_i']}: không có ảnh tu-lieu/{a}",(f"gần nhất: {', '.join(g)}. " if g else '')+'Ảnh mới phải ghi vào NGUON_ANH.md')
             for q,ten in((c if c['loai']=='that' else None,'src'),(c.get('tren'),'tren')):
@@ -192,9 +216,15 @@ class Kiem:
                 if not f.exists(): s.fail(4,w(q['src']),f"cảnh {c['_i']}: không có file {f}",'kiểm tên file, hoặc chép kho theo ASSETS_SYNC.md')
                 elif f.suffix.lower() not in('.jpg','.png'): V.append((c,q,f,w(q['src'])))
         def do(x):
-            r=subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=duration:format=duration','-of','csv=p=0',str(x[2])],capture_output=True,text=True);n=[float(a) for a in re.findall(r'\d+\.\d+',r.stdout)];return n[0] if n else None
+            r=subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height,duration:stream_side_data=rotation:format=duration','-of','json',str(x[2])],capture_output=True,text=True)
+            try: j=json.loads(r.stdout);v=j['streams'][0];w,h=v['width'],v['height'];xoay=any(abs(int(z.get('rotation',0)))%180==90 for z in v.get('side_data_list',[]));return float(v.get('duration') or j['format']['duration']),*((h,w) if xoay else (w,h))
+            except (ValueError,KeyError,IndexError): return None
         with ThreadPoolExecutor(8) as e: R=list(e.map(do,V))
-        for (c,q,f,noi),d in zip(V,R):
+        for (c,q,f,noi),r in zip(V,R):
+            d,W,H=r or (None,0,0);g=re.match(r'(\d+):(\d+)(?::|$)',str(q.get('crop') or '')) if q is c else None
+            if g: W,H=min(W,int(g[1])),min(H,int(g[2]))
+            be=round(min(W,H*(9/16 if q is c else 1080/760)))   # bề ngang thật còn lại sau khi cắt vừa khung (chia đôi: ô trên 1080x760)
+            if d and be<1078: s.warn(4,noi,f"cảnh {c['_i']}: {f.name} sau khi cắt chỉ còn {be} px bề ngang, phải phóng lên 1080 nên sẽ mờ",'chọn clip dọc 1080x1920 hoặc 4K: B-roll xưởng, túi nhà; đừng cắt clip ngang 1080p')
             n=(q.get('tai') or 0)+dai[c['_i']]/(c.get('cham',1) if q is c else 1)
             if d is None: s.fail(4,noi,f"cảnh {c['_i']}: ffprobe không đọc được {f.name}")
             elif n>d+.03: (s.fail if s.W else s.warn)(4,noi,f"cảnh {c['_i']}: clip dài {d:.1f}s, cảnh cần tới giây {n:.1f}"+('' if s.W else ' (ước theo số chữ)'),'giảm "tai", chọn clip dài hơn, hoặc "cham": 1.3 để quay chậm')
@@ -216,7 +246,7 @@ class Kiem:
         if not J:
             if dung and J is not None: s.fail(5,f,'có cảnh "nhan" nhưng lip.json trống')
             return
-        kho=json.loads((CH.ENGINE/'kho_clip_vang.json').read_text(encoding='utf8'));KHO={c['id']:c for c in kho['clips']};bo={};vang=lambda b:', '.join(c['id'] for c in kho['clips'] if c['bo']==b)
+        kho=json.loads((CH.ENGINE/'kho_clip_vang.json').read_text(encoding='utf8'));KHO={c['id']:c for c in kho['clips'] if BON_VIDEO.get(c['id'])==c['file']};bo={};vang=lambda b:', '.join(c['id'] for c in kho['clips'] if c['bo']==b)
         if len(J)>3: s.fail(5,f'{f}:1',f'có {len(J)} đoạn lipsync ({", ".join(J)}), tối đa 3','gộp lại thành L1, L2, L3 liền mạch; không băm vụn')
         for n in J:
             if n not in('L1','L2','L3'): s.fail(5,s.dong(f,n),f'tên đoạn "{n}" sai','chỉ dùng L1, L2, L3')
@@ -228,6 +258,8 @@ class Kiem:
             d=lambda k:s.dong(f,n,k)
             if not isinstance(q,dict): s.fail(1,s.dong(f,n),f'{n} phải là object {{ }}','xem templates/gd02-sample/');continue
             if not chu(q.get('clip')): s.fail(1,d('clip'),f'{n} thiếu "clip"');continue
+            for k,v in q.items():
+                if isinstance(v,str) and k!='clip' and re.search(r'[\\/]|\.(?:mp4|mov|mkv|webm|m4v)$',v,re.I): s.fail(5,d(k),f'{n}: "{k}" trỏ tới file "{v}"','bỏ dòng này; nguồn lipsync chỉ khai bằng mã trong "clip"')
             t,k=q.get('t'),q.get('khung')
             if not(isinstance(t,list) and len(t)==2 and all(map(so,t)) and t[0]<t[1]): s.fail(1,d('t'),f'{n}: "t" phải là [giây đầu, giây cuối] trong voice.mp3');continue
             if not(isinstance(k,list) and len(k)==3 and all(so(x) and 0<=x<=1 for x in k)): s.fail(1,d('khung'),f'{n}: "khung" phải là [tâm x, tâm y, phần cao], mỗi số 0 đến 1');continue
@@ -239,19 +271,20 @@ class Kiem:
             elif v>1.08: s.warn(5,d('cham'),f'{n}: tốc độ nguồn {v} hơi nhanh','để gần 1')
             if not .75-1e-6<=k[2]<=.95+1e-6: s.fail(5,d('khung'),f'{n}: khung lấy {k[2]}, phải từ 0,75 đến 0,95','nhỏ quá là dí sát mặt, lộ micro')
             if q.get('dem',.15)<.1: s.fail(5,d('dem'),f"{n}: đệm {q['dem']}s quá ngắn, dễ mất âm đầu, cuối",'để "dem": 0.15')
-            if q['clip'] not in KHO: s.fail(5,d('clip'),f"{n}: clip \"{q['clip']}\" "+('đã bị chủ kênh LOẠI' if q['clip'] in kho['loai_bo'] else 'chưa được duyệt'),f"Bộ A: {vang('A')}. Bộ B: {vang('B')}");continue
+            if q['clip'] not in KHO: s.fail(5,d('clip'),f"{n}: clip \"{q['clip']}\" "+('đã bị chủ kênh LOẠI' if re.split(r'[\\/]',q['clip'])[-1].lower().startswith('kb_c') or q['clip'] in kho['loai_bo'] else 'ghi bằng đường dẫn hoặc tên file, phải ghi mã' if re.search(r'[\\/]|\.\w{3,4}$',q['clip']) else 'chưa được duyệt'),f"chỉ được dùng 4 video. Bộ A: {vang('A')}. Bộ C: {vang('C')}");continue
             c=KHO[q['clip']];bo.setdefault(c['bo'],[]).append(n);het=q['tai']+(L+2*q.get('dem',.15)+q.get('du',.5))*(v if so(v) else 1)
             if het>c['dur']+.05: s.fail(5,d('tai'),f"{n}: clip {c['id']} dài {c['dur']}s, đoạn này cần tới giây {het:.2f}",'rút ngắn "t", đặt "tai": 0, giảm "du", hoặc đổi clip cùng bộ')
             if q['tai']<c['noi_lien'][0]-.35 or q['tai']+L*v>c['noi_lien'][1]+.45: s.warn(5,d('tai'),f"{n}: clip {c['id']} chỉ nói liền ở giây {c['noi_lien'][0]} đến {c['noi_lien'][1]}, ngoài đoạn đó miệng dễ đứng yên",'chọn đoạn nằm trong khoảng nói liền')
             import lip_prep
             if CH.ASSETS.is_dir() and not lip_prep.tim_clip(q['clip']).exists(): s.fail(4,d('clip'),f'{n}: không có file {lip_prep.tim_clip(q["clip"])}','chép Bộ Clip Vàng theo ASSETS_SYNC.md')
-        if len(bo)>1: s.fail(5,s.dong(f,min(bo.items(),key=lambda x:len(x[1]))[1][0],'clip'),'TRỘN HAI BỘ TRANG PHỤC: '+'; '.join(f"Bộ {b}: {', '.join(x)}" for b,x in sorted(bo.items())),f"cả bài chỉ dùng một bộ. Bộ A: {vang('A')}. Bộ B: {vang('B')}")
+        if len(bo)>1: s.fail(5,s.dong(f,min(bo.items(),key=lambda x:len(x[1]))[1][0],'clip'),'TRỘN HAI BỘ TRANG PHỤC: '+'; '.join(f"Bộ {b}: {', '.join(x)}" for b,x in sorted(bo.items())),f"cả bài chỉ dùng một bộ. Bộ A: {vang('A')}. Bộ C: {vang('C')}")
         if s.W:   # đã có giọng: khung hình của cảnh phải nằm trong đoạn lipsync của nó, đúng phép tính của vip.nhan
             for k,c in enumerate(C):
                 q=J.get(c.get('lip')) if c['loai']=='nhan' else None
                 if not isinstance(q,dict) or not isinstance(q.get('t'),list) or len(q['t'])!=2 or not all(map(so,q['t'])): continue
-                a,b=s.moc[k],s.moc[k+1];dem,du=[q.get(x,y) if so(q.get(x,y)) else y for x,y in(('dem',.15),('du',.5))];t0,t1=q['t'];het=t1+dem+du
+                a,b=s.moc[k],s.moc[k+1];them=max(0,s.duoi-.45) if k+1==len(C) else 0;b-=them;dem,du=[q.get(x,y) if so(q.get(x,y)) else y for x,y in(('dem',.15),('du',.5))];t0,t1=q['t'];het=t1+dem+du
                 if a<t0-dem-.04 or b>het+.02: s.fail(5,s.dong(f,c['lip'],'t'),f"cảnh {c['_i']} đọc ở giây {a:.2f} đến {b:.2f}, nhưng {c['lip']} chỉ phủ {t0} đến {t1}",'sửa "t" phủ hết các cảnh dùng đoạn này, rồi chạy lại lip-prep và HeyGen')
+                elif them and b+them>het+.4: s.fail(5,s.dong(f,c['lip'],'du'),f"cảnh cuối còn hình tới giây {b+them:.2f} (duoi {s.duoi}), {c['lip']} chỉ có hình tới {het:.2f}",f'tăng "du" của {c["lip"]} rồi làm lại lip-prep và HeyGen, hoặc giảm "duoi" trong dung.json')
                 elif b>t1+.45 and k+1<len(C): s.warn(5,s.dong(f,c['lip'],'t'),f"cảnh {c['_i']} còn {b-t1:.1f}s hình sau khi {c['lip']} hết tiếng (giây {t1})",'miệng đứng yên trong lúc giọng vẫn đọc? xem lại "t"')
         m=s.P/'work/lip/manifest.json'
         if m.exists():
@@ -288,8 +321,18 @@ class Kiem:
         elif not(isinstance(h['canh'],int) and 1<=h['canh']<=len(C)): s.fail(1,s.dong(f,'thumb','canh'),f"thumb.canh = {h['canh']}, bài có {len(C)} cảnh")
         elif isinstance(h['canh'],bool) or not so(h['giay']) or h['giay']<0 or not chu(h['title']): s.fail(1,s.dong(f,'thumb'),'thumb.giay phải là số giây tính từ đầu cảnh, thumb.title phải là chữ')
         elif not re.fullmatch(r'\d+:\d+:\d+:\d+',str(h['crop'])) or int(h['crop'].split(':')[0])>1080 or int(h['crop'].split(':')[1])>1920: s.fail(1,s.dong(f,'thumb','crop'),'thumb.crop phải là "rộng:cao:x:y"','vd "1080:893:0:400"')
-        for k in('bgm_ss','bgm_lu','dang','lang','mbps'):
+        for k in('bgm_ss','bgm_lu','dang','lang','mbps','duoi','mo_ra','co_phu_de'):
             if k in K and not so(K[k]): s.fail(1,s.dong(f,k),f'"{k}" phải là số')
+        for k,a,b in(('duoi',0,4),('mo_ra',0,4),('co_phu_de',.5,1.2)):
+            if so(K.get(k)) and not a<=K[k]<=b: s.fail(1,s.dong(f,k),f'"{k}" = {K[k]}, phải từ {a} đến {b}')
+        m,u=K.get('mo_ra',0),K.get('duoi',.45)
+        if K.get('vip') and so(m) and so(u) and not K.get('am_giu'):
+            if m<1: s.warn(7,s.dong(f,'mo_ra'),f'kết bài chưa mờ dần đủ 1 đến 2 giây (mo_ra {m})','thêm "duoi": 1.0 và "mo_ra": 1.0')
+            elif m>u: s.warn(7,s.dong(f,'mo_ra'),f'"mo_ra" {m} dài hơn "duoi" {u}: hình mờ cả lúc giọng còn đọc','để mo_ra không dài hơn duoi')
+        a=K.get('am_giu')
+        if a is not None and not(chu(a) and (s.P/a).is_file() and (s.P/'edit-plan/plan.json').is_file()): s.fail(4,s.dong(f,'am_giu'),f'"am_giu": không có {a} hoặc edit-plan/plan.json của bản cũ trong dự án','chỉ dùng khi sửa hình của bài đã duyệt tiếng; bài mới thì bỏ dòng này')
+        k=K.get('phu_de_kieu')
+        if k is not None and k!='cu' and not(isinstance(k,dict) and (k.get('co') is None or so(k['co']) and .5<=k['co']<=1.2) and (k.get('dem') is None or isinstance(k['dem'],str) and re.fullmatch(r'\d+(\.\d+)?px( \d+(\.\d+)?px){0,3}',k['dem']))): s.fail(1,s.dong(f,'phu_de_kieu'),'"phu_de_kieu" sai khuôn','{"co": 0.8, "dem": "8px 16px 10px"} hoặc "cu"; bỏ dòng này để dùng mặc định')
         if K.get('phu_de') not in(None,'','tap_chi'): s.fail(1,s.dong(f,'phu_de'),f"phu_de \"{K['phu_de']}\" không có",'dùng "tap_chi" hoặc bỏ dòng này')
         tw=K.get('twist') or []
         if K.get('vip'):
@@ -314,6 +357,21 @@ class Kiem:
         ct=K.get('cta',[0,0])
         if '*' in K['phr'] and not tc: s.warn(7,wh,'phr có dấu * nhưng "phu_de" không phải "tap_chi", từ khóa sẽ không bật vàng')
         if not(isinstance(ct,list) and len(ct)==2 and all(isinstance(v,int) and v>=0 for v in ct) and 0<=ct[0] and sum(ct)<=len(P_)): s.fail(7,s.dong(f,'cta'),f'"cta" = {ct} sai, phr có {len(P_)} cụm','[cụm bắt đầu tính từ 0, số cụm]')
+    # ---------- luật 8: chữ trên hình. "nguon", "source" không còn được in nên chỉ nhắc; chữ thật sự lên hình mà là nhãn cấm thì FAIL
+    def chuhinh(s,C):
+        CC=cc_by();f='script/ghi_cong_anh.txt';p=s.P/f;ngoai=gon(p.read_text(encoding='utf-8-sig')) if p.exists() else '';cu=[]
+        for c in C:
+            w=lambda *k:s.dong('plan/canh.json',c['loi'],*k)
+            for ten in('spec','lop'):
+                q=c.get(ten)
+                if not isinstance(q,dict): continue
+                cu+=[c['_i']]*any(chu(q.get(k)) for k in('nguon','source'))
+                for t in chuoi({k:v for k,v in q.items() if k not in('nguon','source')}):
+                    if NHAN_CAM.search(gon(t)): s.fail(8,w(ten,t),f"cảnh {c['_i']}: nhãn không được in lên hình: \"{t}\"",'xóa nhãn này; nguồn và ghi chú để trong script/so_lieu_nguon.md')
+            for a in sorted(anh(c)|{x for x in(c.get('src'),(c.get('tren') or {}).get('src')) if chu(x)}):
+                tg,gp=CC.get(a.replace('\\','/').split('/')[-1],('',''))
+                if gp and not(gon(tg) in ngoai and gon(gp) in ngoai): s.fail(8,w(a),f"cảnh {c['_i']}: ảnh {a} giấy phép {gp}, {f} chưa ghi công tác giả {tg}",f'thêm "{tg} ({gp})" vào {f} để dán vào mô tả lúc đăng, không in lên hình')
+        if cu: s.warn(8,'plan/canh.json',f"cảnh {', '.join(map(str,cu))} còn trường \"nguon\" hoặc \"source\": bộ dựng không in lên hình nữa",'bỏ được; nguồn ghi trong script/so_lieu_nguon.md')
     def mocthat(s,C):   # giây bắt đầu từng cảnh, tính y như dung_ghep: bám mép cuối khoảng lặng gần nhất trong giọng
         g=s.P/'voice/voice.mp3';L=[];W=s.W
         if g.exists(): L=[(float(a),float(b)) for a,b in re.findall(r'silence_end: ([\d.]+) \| silence_duration: ([\d.]+)',subprocess.run(['ffmpeg','-hide_banner','-i',str(g),'-af','silencedetect=n=-38dB:d=0.15','-f','null','-'],capture_output=True,encoding='utf8',errors='replace').stderr)]
@@ -321,12 +379,12 @@ class Kiem:
             t=W[i]['start'];k=[e for e,_ in L if -.12<e-t<.62 and e<W[min(i+1,len(W)-1)]['end']+.1];return min(k,key=lambda e:abs(e-t-.2)) if k else t
         i=0;m=[]
         for c in C: m.append(vao(i)-.07 if i else 0);i+=len(c['loi'].split())
-        return m+[W[-1]['end']+.45]
+        return m+[W[-1]['end']+s.duoi]
     def thu(s,luat,f,*a):   # dữ liệu lạ tới đâu cũng phải ra dòng [FAIL] đọc được, không văng traceback
         try: return f(*a)
         except Exception as e: s.fail(luat,'plan/',f'dữ liệu sai kiểu khiến luật {luat} không kiểm được ({type(e).__name__}: {e})','so từng trường với templates/gd02-sample/, sửa các lỗi khác trước rồi chạy lại')
     def chay(s):
-        day=s.gd=='day-du';s.W=None;s.moc=None;s.tom='';D=s.doc('plan/canh.json');K=s.doc('plan/dung.json',day);C=(s.thu(1,s.canh,D) or []) if D else []
+        day=s.gd=='day-du';s.W=None;s.moc=None;s.tom='';D=s.doc('plan/canh.json');K=s.doc('plan/dung.json',day);s.duoi=K['duoi'] if K and so(K.get('duoi')) else .45;C=(s.thu(1,s.canh,D) or []) if D else []
         J=s.doc('plan/lip.json',day) if any(c['loai']=='nhan' for c in C) or (s.P/'plan/lip.json').exists() else None
         if not C: return s.L
         nối=s.thu(2,s.loi,C) or ' '.join(c['loi'] for c in C).split();s.thu(3,s.mocchu,C);td=D.get('toc_do',4.17)
@@ -341,6 +399,7 @@ class Kiem:
         if J is not None: s.thu(5,s.lip,J,C,vip)
         s.thu(6,s.tile,C,dai,vip)
         if K: s.thu(7,s.dungj,K,nối,C)
+        s.thu(8,s.chuhinh,C)
         return s.L
 def kiem(P,gd='day-du',im=False):
     k=Kiem(P,gd);k.chay();F=[x for x in k.L if x['muc']=='FAIL'];W=[x for x in k.L if x['muc']=='WARN']

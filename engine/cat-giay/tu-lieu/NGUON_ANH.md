@@ -1,6 +1,6 @@
 # Nguồn ảnh tư liệu (Wikimedia Commons, tải 28/12/2026)
 
-Ảnh CC BY-SA phải ghi tên tác giả và giấy phép ngay trên hình hoặc trong caption.
+Ảnh CC BY và CC BY-SA phải ghi tên tác giả và giấy phép trong `script/ghi_cong_anh.txt` để dán vào mô tả lúc đăng, không in lên hình. `validate_plan.py` đọc các bảng dưới đây để kiểm.
 
 | File | Tên trên Commons | Tác giả | Ngày | Giấy phép | Trang |
 |---|---|---|---|---|---|
@@ -39,7 +39,7 @@
 | dai_lo_montmartre.jpg | Paris Boulevard Monmartre CIRCA 1914 | claude-22 |  | Public domain | https://www.flickr.com/photos/124738061@N03/51968063991 |
 | ruong_phang_goc.jpg | Anastacio Atig Omandam's steamer trunk |  |  | CC0 | https://n2t.net/ark:/65665/ng4705ac517-2e69-45e7-bb4e-3d70a3ecb545 |
 
-## Vật tự làm (không cần ghi nguồn, nhưng phải để chữ "minh họa" trên hình)
+## Vật tự làm (không cần ghi nguồn, không in nhãn lên hình; ghi chú trong script/so_lieu_nguon.md)
 
 | File | Làm thế nào |
 |---|---|

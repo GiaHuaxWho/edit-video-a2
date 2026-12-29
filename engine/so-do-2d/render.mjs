@@ -16,7 +16,7 @@ const required = {
   quiz: ['bags question tags labels count', 'tag question', 'labels', 2],
   'xe-lop': ['slab cut split top bottom', 'top bottom'],
   'so-mat-cat': ['sections labels measure film bend crack peel', 'film', 'labels', 2],
-  nguong: ['zoom ruler mark below grow above source', 'mark below above source'],
+  nguong: ['zoom ruler mark below grow above', 'mark below above'],
   'ba-viec': ['rows', 'question', 'items', 3],
   'rung-vun': ['bag peel fall label', 'label']
 };

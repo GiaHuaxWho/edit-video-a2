@@ -1,7 +1,7 @@
 """Phần thêm cho dung_ghep.py khi plan/dung.json có "vip": cảnh chị Nhạn nhép miệng (loai 'nhan'), khung chia đôi, lớp dán trong suốt, tiếng động và nhạc có dâng.
 canh.json: {"loai":"nhan","lip":"L1","che":130,"z":[1.0,1.05],"tam":[0.5,0.45]}            toàn khung
            {"loai":"nhan","lip":"L3a","y0":330,"tren":{"src":..,"tai":..,"tam":0.4}}          chia đôi: trên 0-CHIA, dưới chị Nhạn lấy từ dòng y0 của clip
-Lớp dán: "lop": {tieu_de, vat, manh, nguon} như một cảnh cắt giấy nhưng không có nền; cảnh 'that' cũng dùng được.
+Lớp dán: "lop": {tieu_de, vat, manh} như một cảnh cắt giấy nhưng không có nền; cảnh 'that' cũng dùng được.
 Clip nhép miệng: work/lip/L_<ten>.mp4; chưa có thì lấy v_<ten>.mp4 (clip gốc) và in cảnh báo. che = dòng y mà phía trên bị làm mờ tối (kệ có dáng túi nhạy cảm)."""
 import json,subprocess,pathlib,numpy as np,cv2
 import cau_hinh as CH

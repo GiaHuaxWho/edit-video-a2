@@ -31,8 +31,7 @@
       "goc": -7,
       "tu": "dap"
      }
-    ],
-    "nguon": "Hoa văn vẽ minh họa, không phải mẫu của hãng"
+    ]
    },
    "che": 80,
    "dy": 44,
@@ -130,8 +129,7 @@
       "goc": -6,
       "tu": "dap"
      }
-    ],
-    "nguon": "Hoa văn vẽ minh họa, không phải mẫu của hãng"
+    ]
    }
   },
   {
@@ -199,8 +197,7 @@
       "goc": -3,
       "tu": "nay"
      }
-    ],
-    "nguon": "Ảnh phố: Charles Marville. Ảnh rương: Wikimedia Commons"
+    ]
    }
   },
   {
@@ -222,8 +219,7 @@
       "goc": 3,
       "mau_goc": true
      }
-    ],
-    "nguon": "Hình rương minh họa"
+    ]
    },
    "tieng": [
     [
@@ -317,8 +313,7 @@
       "goc": 2,
       "tu": "nay"
      }
-    ],
-    "nguon": "Ảnh phố: Charles Marville, thế kỷ 19. Hình minh họa"
+    ]
    }
   },
   {
@@ -381,8 +376,7 @@
       "h": 380,
       "vao": "@chồng"
      }
-    ],
-    "nguon": "Ảnh xưởng dây da: Fortepan, 1908. Hình minh họa"
+    ]
    }
   },
   {
@@ -448,8 +442,7 @@
       "goc": 4,
       "tu": "nay"
      }
-    ],
-    "nguon": "Ảnh: Wikimedia Commons, phạm vi công cộng. Rương: Smithsonian, CC0"
+    ]
    }
   },
   {
@@ -482,8 +475,7 @@
       "goc": -2,
       "tu": "nay"
      }
-    ],
-    "nguon": "Rương: Smithsonian, CC0"
+    ]
    }
   },
   {
@@ -542,7 +534,6 @@
       "mau_goc": true
      }
     ],
-    "nguon": "Ảnh Paris khoảng 1903: H.C. White, phạm vi công cộng",
     "mau": [
      "xanh",
      "kem",
@@ -628,8 +619,7 @@
       "goc": -7,
       "tu": "dap"
      }
-    ],
-    "nguon": "Nền: thư của xưởng Vuitton, 1884. Hoa văn vẽ minh họa, không phải mẫu của hãng"
+    ]
    }
   },
   {
@@ -686,7 +676,6 @@
       "goc": -5
      }
     ],
-    "nguon": "Nền: thư của xưởng Vuitton, 1884. Hoa văn vẽ minh họa, không phải mẫu của hãng",
     "mau": [
      "nau",
      "kem",
@@ -724,8 +713,7 @@
       "goc": -7,
       "tu": "dap"
      }
-    ],
-    "nguon": "Hoa văn vẽ minh họa, không phải mẫu của hãng"
+    ]
    }
   },
   {
@@ -757,8 +745,7 @@
       "goc": -2,
       "tu": "nay"
      }
-    ],
-    "nguon": "Ảnh: Wikimedia Commons, phạm vi công cộng"
+    ]
    }
   },
   {
@@ -835,7 +822,6 @@
       "goc": 7
      }
     ],
-    "nguon": "Hoa văn vẽ minh họa, không phải mẫu của hãng",
     "mau": [
      "kraft",
      "xanh",
@@ -846,10 +832,92 @@
   },
   {
    "loi": "xen với hoa bốn cánh.",
-   "loai": "that",
-   "src": "source-goc/kho-broll-cat-san/07_dap-van-khac-ep-khuon/can-canh__da-bo-tron-moc-kem-trang-xam__dap-van__2.8s__fp28_ca1s01.mp4",
-   "tai": 0,
-   "ghi": "Ép hoa văn nổi lên da sáng"
+   "loai": "cat_giay",
+   "ghi": "Hoa bốn cánh kiểu Gothic tự vẽ, cắt giấy, bật vào xen giữa chữ L và chữ V đúng lời",
+   "spec": {
+    "tieu_de": "Xen hoa bốn cánh",
+    "nen_anh": {
+     "src": "pho_menars.jpg",
+     "src2": "pho_arcole.jpg",
+     "tam2": [
+      0.5,
+      0.12
+     ]
+    },
+    "bo_cuc": "F",
+    "vat": [
+     {
+      "loai": "chu_cat",
+      "chu": "L",
+      "x": 250,
+      "y": 520,
+      "co": 330,
+      "mau": "do",
+      "vao": -1,
+      "tu": "nay",
+      "goc": -7
+     },
+     {
+      "loai": "chu_cat",
+      "chu": "V",
+      "x": 830,
+      "y": 1190,
+      "co": 330,
+      "mau": "vang",
+      "vao": -1,
+      "tu": "nay",
+      "goc": 6
+     },
+     {
+      "loai": "hinh",
+      "ten": "hoaBonCanh",
+      "ts": [
+       "#9e2f22",
+       "#f3e3b8",
+       "#e2b04e"
+      ],
+      "x": 800,
+      "y": 540,
+      "w": 350,
+      "vao": "@bốn",
+      "tu": "nay",
+      "goc": 5,
+      "vien": 13
+     },
+     {
+      "loai": "hinh",
+      "ten": "hoaBonCanh",
+      "ts": [
+       "#1b2b48",
+       "#d9a441",
+       "#f3e3b8"
+      ],
+      "x": 260,
+      "y": 1170,
+      "w": 350,
+      "vao": "@cánh",
+      "tu": "nay",
+      "goc": -6,
+      "vien": 13
+     },
+     {
+      "loai": "hinh",
+      "ten": "hoaBonCanh",
+      "ts": [
+       "#d9a441",
+       "#174d45",
+       "#f6e9c6"
+      ],
+      "x": 540,
+      "y": 850,
+      "w": 600,
+      "vao": "@hoa",
+      "tu": "nay",
+      "goc": 0,
+      "vien": 13
+     }
+    ]
+   }
   },
   {
    "loi": "Ai muốn nhái thì phải nhái luôn cả cái tên.",
@@ -880,8 +948,7 @@
       "goc": -7,
       "tu": "dap"
      }
-    ],
-    "nguon": "Hoa văn vẽ minh họa, không phải mẫu của hãng"
+    ]
    }
   },
   {
@@ -904,8 +971,7 @@
       "mau_goc": true,
       "vien": 10
      }
-    ],
-    "nguon": "Hoa văn vẽ minh họa, không phải mẫu của hãng"
+    ]
    }
   },
   {
@@ -984,7 +1050,6 @@
       "r": 100,
       "chu": "21/4\n2015",
       "vong_tren": "Hồ sơ vụ T-359/12",
-      "vong_duoi": "Minh họa",
       "vao": "@nói",
       "tu": "dap",
       "goc": -14
@@ -999,8 +1064,7 @@
       "tu": "dap",
       "goc": 8
      }
-    ],
-    "nguon": "Hình minh họa theo phán quyết T-359/12, ngày 21/4/2015. Ảnh: Cédric Puisney, CC BY 2.0"
+    ]
    }
   },
   {
@@ -1092,7 +1156,6 @@
       "tu": "nay"
      }
     ],
-    "nguon": "Hình minh họa theo phán quyết T-359/12, ngày 21/4/2015. Ảnh: Cédric Puisney, CC BY 2.0",
     "mau": [
      "nau",
      "kem",
@@ -1270,7 +1333,6 @@
       "goc": 8
      }
     ],
-    "nguon": "Hình minh họa, không phải mẫu của hãng",
     "manh": [
      {
       "mau": "kem",

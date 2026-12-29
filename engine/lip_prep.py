@@ -10,7 +10,8 @@ sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent));import cau_hinh 
 KHO={c['id']:c for c in json.loads((CH.ENGINE/'kho_clip_vang.json').read_text(encoding='utf8'))['clips']}
 HEYGEN=dict(mode='precision',fpsMode='cfr',enableDynamicDuration=False,keepTheSameFormat=True,enableWatermark=False)
 def tim_clip(id):
-    c=KHO[id];return next((f for f in (CH.LIP/c['file'],CH.LIP/'_cu'/c['file']) if f.exists()),CH.LIP/c['file'])
+    assert id in KHO,f'clip "{id}" không nằm trong 4 video lipsync được dùng: {", ".join(KHO)}'
+    return CH.LIP/'chuan-duy-nhat'/KHO[id]['file']   # chỉ thư mục này, không tìm chỗ khác
 def run(a): r=subprocess.run(a,capture_output=True);assert r.returncode==0,r.stderr.decode('utf8','replace')[-900:];return r.stdout
 def dai(f,s='v:0'): return float(run(['ffprobe','-v','error','-select_streams',s,'-show_entries','stream=duration','-of','csv=p=0',str(f)]).split()[0].rstrip(b','))
 def can(q):   # số giây clip nguồn cần có cho đoạn này
@@ -18,7 +19,7 @@ def can(q):   # số giây clip nguồn cần có cho đoạn này
 def cat(P,ten):
     O=P/'work/lip';O.mkdir(parents=True,exist_ok=True);J=json.loads((P/'plan/lip.json').read_text(encoding='utf8'));J={k:v for k,v in J.items() if not ten or k in ten}
     def lam(x):
-        n,q=x;c=KHO[q['clip']];f=tim_clip(q['clip']);a,b=q['t'];L=round((b-a)*30)/30;cx,cy,ch=q['khung'];dem=q.get('dem',.15);du=q.get('du',.5);v=q.get('cham',1);LA=L+2*dem;NV=round((LA+du)*30);LV=NV/30
+        n,q=x;f=tim_clip(q['clip']);c=KHO[q['clip']];a,b=q['t'];L=round((b-a)*30)/30;cx,cy,ch=q['khung'];dem=q.get('dem',.15);du=q.get('du',.5);v=q.get('cham',1);LA=L+2*dem;NV=round((LA+du)*30);LV=NV/30
         assert q['tai']+LV*v<=c['dur']+.05,f"{n}: clip {q['clip']} dài {c['dur']}s, cần tới {q['tai']+LV*v:.2f}s. Rút ngắn t, giảm du hoặc đổi clip cùng bộ"
         xo=c['xoay']+',' if c['xoay'] else '';cham=f'setpts=PTS/{v},' if v!=1 else '';noi=',minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1' if v!=1 else ''
         W,H=(2160,3840) if c['w']>=2160 or c['h']>=3840 else (1080,1920);h=round(H*ch/2)*2;w=round(h*9/16/2)*2;x0=round(min(max(0,cx*W-w/2),W-w));y0=round(min(max(0,cy*H-h/2),H-h))

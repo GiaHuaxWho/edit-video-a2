@@ -9,6 +9,8 @@
 - Lấy đúng 1 tập đang tới lượt.
 - Lập `script/so_lieu_nguon.md`, tách 3 tầng: **có hồ sơ, bản án, bảo tàng** · **phía hãng kể** · **giả thuyết, ý kiến nghề da**. Không suy diễn.
 - Không dùng ảnh, logo có bản quyền của hãng.
+- Vật nào là hình vẽ, dựng lại hay AI tạo thì ghi ở đây, không in nhãn lên hình.
+- Ảnh CC BY, CC BY-SA: ghi tác giả và giấy phép trong `script/ghi_cong_anh.txt` để dán vào mô tả lúc đăng, không in lên hình.
 
 ## Cổng 1: Kịch bản, bảng phân cảnh
 - 55 đến 65 giây, khoảng 220 đến 260 chữ. Bắt buộc có:
@@ -39,8 +41,8 @@ python -X utf8 run_episode.py <dự án> --step voice --da-duyet
    - Nhịp 1, mở bài: 3 đến 5,5 giây.
    - Nhịp 2, đúc kết nghề da: 4,5 đến 6,5 giây. Cần xen B-roll thì đè hình lên, vẫn cùng một đoạn.
    - Nhịp 3, kết bài và `Tập sau:`: 5,5 đến 8 giây, khung chia đôi.
-2. **Chỉ dùng clip đã duyệt, một bộ trang phục cho cả bài.** Danh sách: `engine/kho_clip_vang.json`.
-   - Bộ A (ưu tiên): `noi_thich-loai-da-nay`, `noi_doan-duoc-khong`, `noi_cung-binh-luan`.
+2. **Chỉ dùng đúng 4 video trong `source-goc/drive-nhan-lipsync/chuan-duy-nhat/`, một bộ trang phục cho cả bài.** Mã khai trong `engine/kho_clip_vang.json`; `validate` chặn mọi nguồn khác.
+   - Bộ A: `noi_thich-loai-da-nay`, `noi_doan-duoc-khong`, `noi_cung-binh-luan`.
    - Bộ C: `noi_gioi-thieu-19s` (`c Nhan noi.mp4`), 4 lần quay, cắt ở giây 6,73 / 11,33 / 14,03; lộ micro.
    - Chủ kênh chốt 29/12: chỉ dùng 4 video của Bộ A và Bộ C. Cấm mọi clip `kb_C*`.
 3. Khung lấy 0,75 đến 0,95 chiều cao. Nhỏ hơn là dí sát mặt, lộ micro. Làm mờ kệ trên cùng bằng `che`.
@@ -64,6 +66,11 @@ python -X utf8 run_episode.py <dự án> --step lip-check
 python -X utf8 run_episode.py <dự án> --step render
 ```
 - Đích tỉ lệ hình: khoảng 40% cắt giấy, 30% B-roll, 30% lipsync. Không quá 4 cảnh cắt giấy liên tiếp.
+- **Source hình đẹp sẵn trước:** video gốc và kho nhà, dọc 1080×1920 hoặc 4K (B-roll xưởng, túi nhà theo mã, cắt giấy 4 tầng dựng thẳng 1080×1920). Chỉ lấy thêm vài source ngoài thật sự nét. **Cấm** cào hàng chục clip YouTube 1080p ngang rồi cắt, phóng lên 9:16. `validate` nhắc khi clip cắt xong còn dưới 1080 px bề ngang: đổi clip, đừng bỏ qua.
+- Không dải tiêu đề, nhãn phụ lặp lại lời. Không in "minh họa", "không phải mẫu của hãng", "Nguồn: ...", "Ảnh: ..." lên hình.
+- Phụ đề một dòng mỗi lúc, cỡ mặc định 0,78.
+- Nhắc xe hay vật cụ thể thì dùng ảnh thật đúng vật đó, không dùng vật na ná.
+- Kết bài mờ dần 1 đến 2 giây: `duoi` và `mo_ra` trong `plan/dung.json`.
 - Nhạc trầm có cao trào, 3 cú trầm nặng ở 3 mốc `twist`, tiếng giấy, mộc, búa vừa tai.
 
 ## Cổng 5: Chủ kênh duyệt xem trước
@@ -76,4 +83,5 @@ python -X utf8 run_episode.py <dự án> --step final --da-duyet
 ```
 - `--da-duyet` chỉ thêm khi chủ kênh đã gật video xem trước.
 - Có `final_*.mp4`, `thumbnail_*.png`, trạng thái `FINAL_DUYET`. Mở ảnh bìa xem lại.
+- Có `script/ghi_cong_anh.txt` thì nhắc chủ kênh dán vào mô tả khi đăng.
 - **Không gửi Telegram, không đăng** khi chưa có lệnh riêng của chủ kênh.

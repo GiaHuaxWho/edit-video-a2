@@ -19,7 +19,7 @@ copy kit.config.example.json kit.config.json
 
 Tiếp theo:
 
-1. Chép media theo [ASSETS_SYNC.md](ASSETS_SYNC.md) (khoảng 2,4 GB, chưa tính clip túi từng mã).
+1. Chép media theo [ASSETS_SYNC.md](ASSETS_SYNC.md) (khoảng 2 GB, chưa tính clip túi từng mã).
 2. Mở `kit.config.json`, sửa `assets_root`. Đường dẫn viết bằng dấu `/`.
 3. Kiểm máy:
 
@@ -76,7 +76,7 @@ Hướng dẫn đầy đủ cho AI: [skills/pn-vip-producer/SKILL.md](skills/pn-
 - **`vqc` và `gate2`** cũng là công cụ ngoài repo. Để trống thì các bước đó được bỏ qua, người làm phải tự soát kỹ hơn.
 - **Lần đầu căn chữ** sẽ tải model Whisper `small` nên cần mạng và chờ lâu hơn.
 - **HeyGen** tốn credit mỗi lần gọi, kể cả lần hỏng.
-- Chỉ 8 clip chị Nhạn đã duyệt được dùng (`engine/kho_clip_vang.json`), và không trộn Bộ A với Bộ B trong một tập.
+- Chỉ 4 video chị Nhạn được dùng để lipsync (`engine/kho_clip_vang.json`), và không trộn Bộ A với Bộ C trong một tập.
 
 ## Trong repo có gì
 

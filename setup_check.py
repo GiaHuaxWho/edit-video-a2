@@ -66,7 +66,7 @@ def media():
     O.append((P,'Media 2: ảnh tư liệu',f'{k} ảnh','') if k else (F,'Media 2: ảnh tư liệu',f'{CH.TU_LIEU} trống hoặc không có',S))
     ds=json.loads((CH.ENGINE/'kho_clip_vang.json').read_text(encoding='utf8'))['clips']
     try: from lip_prep import tim_clip
-    except ImportError: tim_clip=lambda i:next((f for c in ds if c['id']==i for f in(CH.LIP/c['file'],CH.LIP/'_cu'/c['file']) if f.exists()),CH.LIP/'_')   # máy chưa cài cv2
+    except ImportError: tim_clip=lambda i:next(CH.LIP/'chuan-duy-nhat'/c['file'] for c in ds if c['id']==i)   # máy chưa cài cv2
     t=[c['id'] for c in ds if not tim_clip(c['id']).exists()];b=[x for x in('m1','m2') if not (CH.POSE/f'{x}.jpg').exists()]
     O.append((F,'Media 3: clip chị Nhạn',f'thiếu {len(t)}/{len(ds)} clip vàng: '+', '.join(t),S) if t else (P,'Media 3: clip chị Nhạn',f'đủ {len(ds)} clip vàng',''))
     O.append((F,'Ảnh bìa pose','thiếu '+', '.join(b),'chép m1.jpg, m2.jpg vào pose/ cạnh clip vàng (ASSETS_SYNC.md, mục 3)') if b else (P,'Ảnh bìa pose','m1, m2',''))

@@ -25,14 +25,13 @@ Thêm `--ra <thư mục/tên>` đổi nơi xuất, `--luong 3` đổi số luồ
 
 ```json
 {"dai":4.2,"tieu_de":"Hồ sơ Mỹ 1924","nen_anh":{"src":"van_phong_sang_che.jpg","src2":"pho_taitbout.jpg"},
- "bo_cuc":"E","vat":[{"loai":"vat_that","src":"tui_co.png","x":800,"y":1130,"w":420,"vao":1.2,"tu":"tay"}],
- "nguon":"Hình minh họa theo hồ sơ 195359"}
+ "bo_cuc":"E","vat":[{"loai":"vat_that","src":"tui_co.png","x":800,"y":1130,"w":420,"vao":1.2,"tu":"tay"}]}
 ```
 
 - `nen_anh`: `src` (nửa trên), `src2` (nửa dưới, có mép xé; bỏ trống thì một ảnh kín màn), `cat`/`cat2` [x, y, rộng, cao] theo phần của ảnh, `tam`/`tam2` tâm cắt, `sang`, `lat` (lật gương), `den` (mức phóng, mặc định 1.06), `troi`. Phần nhìn thấy nhiều nhất là y 0 đến 330 và 1420 đến 1920, nên chọn khung cắt có người hoặc nhà ở đó.
 - `bo_cuc`: A đến H (bảng `BO_CUC` trong `canh.js`), đổi màu bằng `mau:["kem","xanh",...]`. Tự đặt bằng `manh:[{mau,x,y,w,h,goc,van}]`; `van`: `ke` (giấy kẻ), `bao` (giấy báo). Màu: kem, nau, xanh, dem, do, kraft, xam, vang, than.
 - Hai cảnh liền nhau đừng dùng cùng một bố cục.
-- `tieu_de` (`tieu_de_mau:"do"` cho dải đỏ), `nguon`, `day` (mức máy đẩy), `seed`.
+- `tieu_de` (`tieu_de_mau:"do"` cho dải đỏ; chỉ dùng khi thêm điều lời đọc chưa nói, không thì bỏ), `day` (mức máy đẩy), `seed`.
 
 | `loai` trong `vat` | Tham số riêng |
 |---|---|
@@ -52,14 +51,15 @@ Vật nào cũng có `x`, `y` (tâm), `goc`, `vao` (giây từ đầu cảnh, -1
 
 ## Phụ đề
 
-`../phu_de.py` ghép cụm chữ với mốc từng chữ (`words_timed.json` hoặc `work/align/words.json`). Trong `plan/dung.json` đặt `"phu_de":"tap_chi"` và đánh dấu từ khóa trong `phr` bằng dấu sao: `sinh ra để|*chống hàng nhái.*`. Mỗi câu 2 đến 3 cụm vàng. Cụm nằm trong `cta` hiện chữ vàng cỡ lớn.
+`../phu_de.py` ghép cụm chữ với mốc từng chữ (`words_timed.json` hoặc `work/align/words.json`). Trong `plan/dung.json` đặt `"phu_de":"tap_chi"` và đánh dấu từ khóa trong `phr` bằng dấu sao: `sinh ra để|*chống hàng nhái.*`. Mỗi câu 2 đến 3 cụm vàng. Cụm nằm trong `cta` hiện chữ vàng cỡ lớn. Mỗi lúc chỉ một dòng, mặc định chữ 48,4 px, câu hỏi vàng 59,3 px (`co` 0,78), đệm hộp 8 16 10 px. Đổi riêng từng bài trong `plan/dung.json`: `"co_phu_de": 0.8`, hoặc `"phu_de_kieu": {"co":0.8,"dem":"8px 16px 10px"}`, hoặc `"cu"` để về kiểu to trước 29/12.
 
 ## Luật dùng
 
 - Không vẽ logo, họa tiết thật hay sản phẩm của hãng. Không đặt hai chữ C lồng nhau.
-- Ảnh mới: ghi vào `tu-lieu/NGUON_ANH.md`. Ảnh CC BY và CC BY-SA phải ghi tác giả và giấy phép trong `nguon`, kể cả khi chỉ làm nền.
-- Giấy tờ dựng lại chỉ ghi số liệu có trong hồ sơ, và phải có chữ "minh họa". Đồ do AI tạo không gọi là ảnh tư liệu.
-- Vùng đặt vật: y 300 đến 1370. Dòng nguồn y 1386, phụ đề y 1452 đến 1552.
+- Ảnh mới: ghi vào `tu-lieu/NGUON_ANH.md`. Ảnh CC BY và CC BY-SA phải ghi tác giả và giấy phép trong `script/ghi_cong_anh.txt` để dán vào mô tả khi đăng, kể cả khi chỉ làm nền.
+- Không in chữ "minh họa", "không phải mẫu của hãng", nguồn ảnh hay ghi công lên hình (trường `nguon` cũ trong plan chỉ để lưu); vật nào là hình vẽ, AI tạo thì ghi trong `script/so_lieu_nguon.md`.
+- Giấy tờ dựng lại chỉ ghi số liệu có trong hồ sơ. Đồ do AI tạo không gọi là ảnh tư liệu.
+- Vùng đặt vật: y 300 đến 1370. Phụ đề y 1452 đến 1552.
 
 Bảng phân cảnh cho Hứa duyệt: `python -X utf8 ../bang_canh.py <thư mục dự án>` đọc `plan/canh.json`, tự ước thời lượng, chụp từng cảnh.
 
@@ -68,6 +68,7 @@ Bảng phân cảnh cho Hứa duyệt: `python -X utf8 ../bang_canh.py <thư m�
 `python -X utf8 ../dung_ghep.py <thư mục dự án>` dựng cả video, cần `plan/dung.json`; mẫu ở `templates/gd02-sample`. Bình thường gọi qua `run_episode.py` ở gốc repo, không gọi thẳng.
 
 - `--nhac`: chỉ trộn các bản nhạc thử. `--spec`: chỉ ghi `plan/cat_giay_that.json`. `--xem`: xuất `work/xem_truoc.mp4`, không đè bản final.
+- Chỉ sửa hình của bài đã duyệt tiếng: `"am_giu": "work/ban_cu/<bản cũ>.mp4"` trong `plan/dung.json` chép nguyên luồng tiếng, không trộn lại.
 - Trong `plan/canh.json`, `vao`, `ra`, `di.luc` ghi `'@chữ'` là vật vào đúng lúc đọc chữ đó, `'@chữ#2+0.3'` là lần thứ hai, trễ 0,3 giây.
 - Vật vào từ `duoi` sẽ lướt qua vùng phụ đề: dùng `trai`, `phai`, `tren`.
 - Chữ Y của DT Phudu nhìn giống V nên template mượn chữ Y của Segoe UI Black.
@@ -77,7 +78,7 @@ Bảng phân cảnh cho Hứa duyệt: `python -X utf8 ../bang_canh.py <thư m�
 Bật bằng `"vip": true` trong `plan/dung.json`; mẫu: `templates/gd02-sample/plan/`.
 
 - Cảnh chị Nhạn: `{"loai":"nhan","lip":"L1","che":130,"z":[1,1.05]}`. Chia đôi: thêm `"y0"` (dòng bắt đầu lấy của clip) và `"tren":{"src","tai","tam"}` (video hoặc ảnh). `che` là dòng y mà phía trên bị làm mờ tối.
-- `"lop":{"tieu_de","vat","manh","nguon"}`: dán giấy, dấu, nhãn lên cảnh quay thật. Đừng đặt vật cao hơn y 1160 khi có mặt chị Nhạn, để hở miệng và cằm.
+- `"lop":{"tieu_de","vat","manh"}`: dán giấy, dấu, nhãn lên cảnh quay thật. Đừng đặt vật cao hơn y 1160 khi có mặt chị Nhạn, để hở miệng và cằm.
 - `"tieng":[[id,giây,dB]]` tiếng búa, khóa ở cảnh xưởng; `"cham":1.6` quay chậm; `twist` là mấy chữ đầu của câu lật (sub-boom và nhạc dâng); `dang`, `lang` là số dB nhạc dâng và lắng.
 - Nhép miệng: `plan/lip.json`, rồi `../lip_prep.py cat <dự án>`, tải lên HeyGen (precision, cfr), lưu về `work/lip/L_<tên>.mp4`. Chưa có file này thì bản dựng dùng clip gốc và báo ra màn hình.
 - Clip nguồn phải đang nói LIỀN MẠCH suốt đoạn. Chỗ nào chị ngừng nói thì HeyGen trả miệng gần như đứng yên. Đo độ động miệng trước khi tải lên.

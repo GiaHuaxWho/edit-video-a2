@@ -6,7 +6,7 @@ Chạy: python -X utf8 bang_canh.py <thư mục dự án>   (cần Pillow, Node;
 import json,sys,re,subprocess,io,pathlib,shutil
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent));import cau_hinh as CH;from nhip import neo,deu
-from phu_de import cues,theo_canh
+from phu_de import cues,theo_canh,kieu
 from PIL import Image,ImageDraw,ImageFont
 H=pathlib.Path(__file__).resolve().parent;P=pathlib.Path(sys.argv[1]).resolve()
 D=json.loads((P/'plan/canh.json').read_text(encoding='utf-8-sig'));C=D['canh'];TD=D.get('toc_do',4.17)
@@ -31,7 +31,7 @@ def so_do():
 def cat_giay():
     S=[c for c in C if c['loai']=='cat_giay']
     if not S: return
-    f=P/'plan/cat_giay.json';f.write_text(json.dumps({'canh':[{'dai':c['dai'],**neo(c['spec'],deu(c['loi'],c['dai'])),**({'phu_de':theo_canh(PD,c['bat_dau'],c['dai'])} if PD else {})} for c in S]},ensure_ascii=False,indent=1),encoding='utf8')
+    f=P/'plan/cat_giay.json';f.write_text(json.dumps({'phu_de_kieu':kieu(K),'canh':[{'dai':c['dai'],**neo(c['spec'],deu(c['loi'],c['dai'])),**({'phu_de':theo_canh(PD,c['bat_dau'],c['dai'])} if PD else {})} for c in S]},ensure_ascii=False,indent=1),encoding='utf8')
     subprocess.run([*NODE,str(H/'cat-giay/render.mjs'),str(f),'--giua','--ra',str(R/'_cg')],check=True)
     for i,c in enumerate(S): shutil.move(R/f'_cg_c{i+1:02}.jpg',R/f"c{c['id']:02}.jpg")
 def that(c):
@@ -65,7 +65,7 @@ def viet(d,x,y,s,f,mau,rong):
         else: a=(a+' '+u).strip()
     d.text((x,y),a,font=f,fill=mau);return y+f.size+6
 def phu_de(g,c):  # phụ đề thử: cụm từ cuối của cảnh, trắng, không hộp; câu hỏi cuối bài màu vàng
-    d=ImageDraw.Draw(g);f=ImageFont.truetype(PH,66);cum=c.get('phu_de') or ' '.join(c['loi'].split()[-5:]);d.multiline_text((540,1500),cum,font=f,fill='#ffd23c' if c.get('vang') else 'white',anchor='mm',align='center',stroke_width=3,stroke_fill='#1a1410')
+    d=ImageDraw.Draw(g);f=ImageFont.truetype(PH,51);cum=c.get('phu_de') or ' '.join(c['loi'].split()[-5:]);d.multiline_text((540,1500),cum,font=f,fill='#ffd23c' if c.get('vang') else 'white',anchor='mm',align='center',stroke_width=3,stroke_fill='#1a1410')
 dr.text((M,18),f"{D['ten']}   |   ước {t:.0f} giây, {len(loi.split())} chữ, {len(C)} cảnh   |   thời lượng thật tính lại theo giọng đọc",font=FT(26,1),fill='black')
 TEN={'so_do':'SƠ ĐỒ 2D','cat_giay':'CẮT GIẤY','that':'CẢNH THẬT','nhan':'CHỊ NHẠN'};MAU={'so_do':'#0d6b5a','cat_giay':'#9a5a1c','that':'#444','nhan':'#a3262b'}
 for i,c in enumerate(C):

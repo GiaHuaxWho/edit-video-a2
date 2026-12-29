@@ -22,7 +22,7 @@ Trong mỗi cảnh, `cues` dùng giây **tính từ đầu cảnh**. Mỗi cặp
 | `quiz` | `labels` gồm 2 tên, `tag`, `question`, `count` gồm các số dạng chuỗi | `bags` vẽ túi, `question`, `tags`, `labels`, `count` |
 | `xe-lop` | `top`, `bottom` | `slab` hiện da, `cut` chạy đường cắt, `split` tách, `top` và `bottom` hiện nhãn |
 | `so-mat-cat` | `labels` trái và phải, `film` | `sections`, `labels`, `measure` đo, `film` chỉ màng, `bend` gập, `crack` nứt, `peel` bong |
-| `nguong` | `mark`, `below`, `above`, `source` | `zoom`, `ruler` thước, `mark` vạch, `below`, `grow` tăng lớp phủ, `above`, `source` |
+| `nguong` | `mark`, `below`, `above` | `zoom`, `ruler` thước, `mark` vạch, `below`, `grow` tăng lớp phủ, `above` |
 | `ba-viec` | `items` gồm 3 dòng, `question` trong bóng thoại | `rows` gồm 3 cặp thời gian cho từng dòng và hình |
 | `rung-vun` | `label` | `bag`, `label`, `peel` hiện vết bong, `fall` vụn rơi |
 
@@ -30,4 +30,4 @@ Trong mỗi cảnh, `cues` dùng giây **tính từ đầu cảnh**. Mỗi cặp
 - `ba-viec` nhận 1 đến 3 cặp trong `rows`, để hiện từng dòng một qua nhiều cảnh.
 - Nền kẻ ô trôi chậm và máy đẩy đều để không cảnh nào bị vqc báo đứng hình. Đừng tắt.
 
-Hình vẽ minh họa không theo tỉ lệ đo thực. Khi thay chữ hoặc đổi nhịp, xem lại ảnh kiểm trước khi ghép phụ đề.
+Hình vẽ không theo tỉ lệ đo thực; không in chữ "minh họa" hay nguồn lên hình (`source` cũ chỉ để lưu), ghi trong `script/so_lieu_nguon.md`. Khi thay chữ hoặc đổi nhịp, xem lại ảnh kiểm trước khi ghép phụ đề.

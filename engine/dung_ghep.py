@@ -4,7 +4,7 @@ Chạy: python -X utf8 dung_ghep.py <dự án> [--nhac] [--spec] [--xem]
   --nhac: chỉ trộn các bản nhạc thử với giọng, chưa dựng hình; --spec: chỉ ghi plan/cat_giay_that.json (kèm phụ đề) để render riêng phần cắt giấy;
   --xem: xuất work/xem_truoc.mp4, không đè lên bản final
 Lần sau chạy lại chỉ render cắt giấy khi spec đổi. Đường dẫn kho hình, nhạc, tiếng động lấy từ kit.config.json; bộ nén do encoder.auto_encoder() chọn.
-plan/dung.json: phu_de 'tap_chi' (phụ đề tạp chí của cat-giay, phr đánh dấu *từ khóa*; bỏ trống là phụ đề trắng cũ), slug, prefix, phr 'cụm|cụm' (2-5 chữ), cta (số cụm chữ vàng, vị trí bắt đầu), bgm, bgm_ss, bgm_lu, thumb{canh,giay,crop,title,fs,pose,py}, nhac_thu[], meta{}; tùy chọn: duoi (giây hình giữ thêm sau tiếng, mặc định .45), mo_ra (giây mờ dần về đen ở cuối), co_phu_de (tỉ lệ cỡ phụ đề tạp chí, 1 là cỡ gốc)
+plan/dung.json: phu_de 'tap_chi' (phụ đề tạp chí của cat-giay, phr đánh dấu *từ khóa*; bỏ trống là phụ đề trắng cũ), slug, prefix, phr 'cụm|cụm' (2-5 chữ), cta (số cụm chữ vàng, vị trí bắt đầu), bgm, bgm_ss, bgm_lu, thumb{canh,giay,crop,title,fs,pose,py}, nhac_thu[], meta{}; tùy chọn: duoi (giây hình giữ thêm sau tiếng, mặc định .45), mo_ra (giây mờ dần về đen ở cuối), co_phu_de (tỉ lệ cỡ phụ đề tạp chí, mặc định .78 là chữ 48,4 px) hoặc phu_de_kieu {co, dem}, 'cu' là kiểu to trước 29/12; am_giu (đường dẫn trong dự án: chép nguyên luồng tiếng của bản đã duyệt, không trộn lại, dùng khi chỉ sửa hình)
 """
 import json,sys,re,subprocess,pathlib,hashlib,cv2,numpy as np
 from concurrent.futures import ThreadPoolExecutor
@@ -32,10 +32,10 @@ from bang_canh_uoc import uoc
 for c in C:
     c['spec2']=neo(c['spec'],c['tu'],1 if K.get('vip') else c['dai_that']/uoc(c,D.get('toc_do',4.17))) if c['loai']=='cat_giay' else None
     if c.get('lop'): c['lop2']=neo(c['lop'],c['tu'])
-TC=K.get('phu_de')=='tap_chi';XEM='--xem' in sys.argv
+TC=K.get('phu_de')=='tap_chi';KIEU=PDE.kieu(K);XEM='--xem' in sys.argv
 CUE=PDE.cues(K['phr'],[vao(i) for i in range(len(W))],[w['end'] for w in W],[c['t0'] for c in C[1:]],K.get('cta',(0,0))) if TC else []
 if '--spec' in sys.argv:
-    (P/'plan/cat_giay_that.json').write_text(json.dumps({'canh':[{'dai':c['dai_that'],**c['spec2'],'phu_de':PDE.theo_canh(CUE,c['t0'],c['dai_that'])} for c in C if c['loai']=='cat_giay']},ensure_ascii=False,indent=1),encoding='utf8');print('đã ghi spec');sys.exit()
+    (P/'plan/cat_giay_that.json').write_text(json.dumps({'phu_de_kieu':KIEU,'canh':[{'dai':c['dai_that'],**c['spec2'],'phu_de':PDE.theo_canh(CUE,c['t0'],c['dai_that'])} for c in C if c['loai']=='cat_giay']},ensure_ascii=False,indent=1),encoding='utf8');print('đã ghi spec');sys.exit()
 SF=CH.SFX;CAT={x['id']:x for x in (lambda j:j if isinstance(j,list) else j.get('items') or j.get('files') or list(j.values())[0])(json.loads((SF/'_catalog.json').read_text(encoding='utf8')))}
 def tieng_dong():  # một tiếng cho mỗi vật vào, cách nhau ít nhất 0,45 giây; dấu mộc ưu tiên
     E=[]
@@ -127,20 +127,23 @@ for k,q in enumerate(cue):
     for u in cat:
         if abs(q[1]-u)<.15: q[1]=u
         elif q[0]<u-.12 and u<q[1]-.12: print(f'CHỮ VẮT CẢNH {u:.2f}: {q[:3]}')
-Y=lambda s:re.sub(r'(?<=GO)Y(?=ARD)',r'{\\fnSegoe UI Black\\fs58}Y{\\fnDT Phudu Bold\\fs66}',s)
-ass=ASS.replace('DT Phudu Bold,66,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,3,0','DT Phudu Bold,66,&H00FFFFFF,&H00FFFFFF,&H00101010,&H70000000,0,0,0,0,100,100,0,0,1,3,2').replace('DT Phudu Black,92,&H0000DFFF,&H0000DFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,4,0','DT Phudu Black,92,&H0000DFFF,&H0000DFFF,&H00101010,&H60000000,0,0,0,0,100,100,0,0,1,6,4');cs,cn=K.get('cta',[0,0]);pop='\\fscx85\\fscy85\\t(0,120,\\fscx100\\fscy100)'
+Y=lambda s:re.sub(r'(?<=GO)Y(?=ARD)',r'{\\fnSegoe UI Black\\fs45}Y{\\fnDT Phudu Bold\\fs51}',s)
+ass=ASS.replace('DT Phudu Bold,51,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,2.4,0','DT Phudu Bold,51,&H00FFFFFF,&H00FFFFFF,&H00101010,&H70000000,0,0,0,0,100,100,0,0,1,2.4,1.6').replace('DT Phudu Black,72,&H0000DFFF,&H0000DFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,3.2,0','DT Phudu Black,72,&H0000DFFF,&H0000DFFF,&H00101010,&H60000000,0,0,0,0,100,100,0,0,1,4.6,3');cs,cn=K.get('cta',[0,0]);pop='\\fscx85\\fscy85\\t(0,120,\\fscx100\\fscy100)'
 for k,(a,b,t,_,goc) in enumerate(cue):
     if cs<=k<cs+cn and goc.endswith('?'): t+='?'
-    ass+=f'Dialogue: 0,{ts(a)},{ts(b)},'+(f'CTA,,0,0,0,,{{\\an5\\pos(540,1490){pop}\\fs84}}{t}\n' if cs<=k<cs+cn else f'Default,,0,0,0,,{{\\an5\\pos(540,1498)}}{Y(t)}\n')
+    ass+=f'Dialogue: 0,{ts(a)},{ts(b)},'+(f'CTA,,0,0,0,,{{\\an5\\pos(540,1490){pop}\\fs66}}{t}\n' if cs<=k<cs+cn else f'Default,,0,0,0,,{{\\an5\\pos(540,1498)}}{Y(t)}\n')
 (T/'subs.ass').write_text(ass,encoding='utf8');(P/'work/cues.txt').write_text('\n'.join(f'{a:.2f}-{b:.2f} {t}' for a,b,t,_,_ in cue)+'\n',encoding='utf8')
-if TC: (T/'pd.json').write_text(json.dumps({'dai':N/FPS,'phu_de':CUE},ensure_ascii=False),encoding='utf8');run(['node',str(H/'cat-giay/render.mjs'),str(T/'pd.json'),'--lop-phu-de'])
+if TC: (T/'pd.json').write_text(json.dumps({'dai':N/FPS,'phu_de':CUE,'phu_de_kieu':KIEU},ensure_ascii=False),encoding='utf8');run(['node',str(H/'cat-giay/render.mjs'),str(T/'pd.json'),'--lop-phu-de'])
 # 4. bìa: nửa trên cảnh trong bài, dải tên, nửa dưới chị Nhạn
 h=K['thumb'];(T/'title.txt').write_text(h['title'],encoding='utf8');TH=P/f"thumbnail_{K['prefix']}_{K['slug']}.png";OUT=P/'work/xem_truoc.mp4' if XEM else P/f"final_{K['prefix']}_{K['slug']}.mp4";TH=P/'work/tmp/bia.png' if XEM else TH
 run(['ffmpeg','-v','error','-y','-ss',str(C[h['canh']-1]['t0']+h['giay']),'-i',str(T/'v.mp4'),'-i',str(CH.POSE/f"{h.get('pose','m1')}.jpg"),'-filter_complex',f"[0:v]crop={h['crop']},scale=1080:893:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:893[a];[1:v]scale=1080:-2,crop=1080:893:0:{h.get('py',330)}[b];color=white:s=1080x134[w];[a][w][b]vstack=inputs=3,drawtext=fontfile='{FD}/DTPhudu-Bold.otf':textfile='{str(T/'title.txt').replace(chr(92),'/').replace(':',chr(92)+':')}':fontsize={h.get('fs',74)}:fontcolor=black:x=(w-text_w)/2:y=960-text_h/2,format=rgb24[o]",'-map','[o]','-frames:v','1',str(TH)])
 # 5. tiếng và xuất
-g=tron(BG(K['bgm']),K.get('bgm_ss',0),K.get('bgm_lu',15),T/'am.wav');import os;os.chdir(P);CO=K.get('co_phu_de',1);MO=K.get('mo_ra',0)
+import os;os.chdir(P);GIU=K.get('am_giu')
+if GIU: cu=json.loads(pathlib.Path('edit-plan/plan.json').read_text(encoding='utf8'));g=cu['bgm_gain_db'];SL=cu['sfx']
+else: g=tron(BG(K['bgm']),K.get('bgm_ss',0),K.get('bgm_lu',15),T/'am.wav')
+MO=K.get('mo_ra',0)
 # -reinit_filter 0: cảnh nào lệch nhãn (màu, vị trí điểm màu) ffmpeg cũng không dựng lại bộ lọc giữa chừng; dựng lại là setpts đếm từ 0 và rơi khung
-run(['ffmpeg','-v','error','-y','-reinit_filter','0','-i','work/tmp/v.mp4','-loop','1','-framerate','30','-i',str(TH),'-i','work/tmp/am.wav',*(['-i','work/tmp/pd.mov'] if TC else []),'-filter_complex',"[0:v]setpts=N/30/TB[v0];"+(f"[3:v]scale=trunc(iw*{CO}/2)*2:-2:flags=lanczos[pd];[v0][pd]overlay=(W-w)/2:1505-h/2:eof_action=pass[x];" if TC else f"[v0]ass=filename=work/tmp/subs.ass:fontsdir='{FD}'[x];")+f"[x][1:v]overlay=0:0:eof_action=pass:enable='lt(t,0.099)'"+(f",fade=t=out:st={N/FPS-MO:.3f}:d={MO}" if MO else '')+",format=yuv420p[v]",'-map','[v]','-map','2:a','-r','30','-fps_mode','cfr','-frames:v',str(N),'-t',str(N/FPS),*auto_encoder('xem' if XEM else 'xuat',mbps=K.get('mbps',2.2)),'-c:a','aac','-b:a','256k','-movflags','+faststart',str(OUT)])
+run(['ffmpeg','-v','error','-y','-reinit_filter','0','-i','work/tmp/v.mp4','-loop','1','-framerate','30','-i',str(TH),'-i',GIU or 'work/tmp/am.wav',*(['-i','work/tmp/pd.mov'] if TC else []),'-filter_complex',"[0:v]setpts=N/30/TB[v0];"+("[v0][3:v]overlay=0:1420:eof_action=pass[x];" if TC else f"[v0]ass=filename=work/tmp/subs.ass:fontsdir='{FD}'[x];")+f"[x][1:v]overlay=0:0:eof_action=pass:enable='lt(t,0.099)'"+(f",fade=t=out:st={N/FPS-MO:.3f}:d={MO}" if MO else '')+",format=yuv420p[v]",'-map','[v]','-map','2:a','-r','30','-fps_mode','cfr','-frames:v',str(N),'-t',str(N/FPS),*auto_encoder('xem' if XEM else 'xuat',mbps=K.get('mbps',2.2)),*(['-c:a','copy'] if GIU else ['-c:a','aac','-b:a','256k']),'-movflags','+faststart',str(OUT)])
 g2=int(subprocess.check_output(['ffprobe','-v','error','-count_packets','-select_streams','v','-show_entries','stream=nb_read_packets','-of','csv=p=0',str(OUT)]).split(b',')[0]);assert g2==N,('bản xuất thiếu khung',g2,N)
 print(OUT.name,round(N/FPS,2),'s',round(OUT.stat().st_size/1048576,1),'MB; nhạc',g,'dB; LUFS/TP',lu(['-i',str(OUT)]),'; tiếng động',len(SL))
 cap=cv2.VideoCapture(str(OUT));F=[]

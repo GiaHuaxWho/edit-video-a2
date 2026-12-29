@@ -6,7 +6,7 @@ Repo chỉ có code. Hình, tiếng nằm ngoài repo, gồm **đúng 5 thư m�
 |---|---|---|---|
 | 1 | `_engine/assets/` | chỉ `bgm/` (nhạc nền) và `sfx/` (tiếng động, kèm `mixkit/_catalog.json`) | 100 MB |
 | 2 | `_shared/motion-templates/cat-giay/tu-lieu/` | ảnh tư liệu, vật cắt nền cho cắt giấy | 42 MB |
-| 3 | `source-goc/drive-nhan-lipsync/` | 8 clip vàng trong `_cu/`, 2 ảnh bìa trong `pose/` | 458 MB |
+| 3 | `source-goc/drive-nhan-lipsync/` | đúng 4 video lipsync trong `chuan-duy-nhat/`, 2 ảnh bìa trong `pose/` | khoảng 55 MB |
 | 4 | `source-goc/kho-broll-cat-san/` | B-roll xưởng đã cắt sẵn (bỏ các thư mục sao lưu tên bắt đầu bằng `_`) | 1,8 GB |
 | 5 | `source-goc/hang-ton/<mã>/` | clip túi thật, **chỉ chép mã đang làm** | TX033: 2,9 GB |
 
@@ -26,8 +26,8 @@ robocopy "$tu\_engine\assets\bgm" "$den\_engine\assets\bgm" /E /MT:8 /R:2 /W:2 /
 robocopy "$tu\_engine\assets\sfx" "$den\_engine\assets\sfx" /E /MT:8 /R:2 /W:2 /NFL /NDL
 # 2. ảnh tư liệu
 robocopy "$tu\_shared\motion-templates\cat-giay\tu-lieu" "$den\_shared\motion-templates\cat-giay\tu-lieu" /E /R:2 /W:2 /NFL /NDL
-# 3. 8 clip vàng và 2 ảnh bìa
-robocopy "$tu\source-goc\drive-nhan-lipsync\_cu" "$den\source-goc\drive-nhan-lipsync\_cu" noi_thich-loai-da-nay.mp4 noi_doan-duoc-khong.mp4 noi_cung-binh-luan.mp4 kb_C0020.MP4 kb_C0030.MP4 kb_C0016.MP4 kb_C0050.MP4 kb_C0029.MP4 /R:2 /W:2
+# 3. 4 video lipsync và 2 ảnh bìa
+robocopy "$tu\source-goc\drive-nhan-lipsync\chuan-duy-nhat" "$den\source-goc\drive-nhan-lipsync\chuan-duy-nhat" *.mp4 /R:2 /W:2
 robocopy "$tu\kenh-nhan\_tools_a3\pose" "$den\source-goc\drive-nhan-lipsync\pose" m1.jpg m2.jpg /R:2 /W:2
 # 4. B-roll xưởng
 robocopy "$tu\source-goc\kho-broll-cat-san" "$den\source-goc\kho-broll-cat-san" /E /XD "_*" /MT:8 /R:2 /W:2 /NFL /NDL
@@ -47,6 +47,7 @@ Robocopy trả mã 0 đến 7 là ổn, từ 8 trở lên là có file lỗi.
 
 ## Lưu ý
 
+- Mục 3 chỉ có 4 video: `Anh chị có đoán được.mp4`, `c Nhan noi.mp4`, `Cùng bình luận chia sẻ với bạn nhé.mp4`, `Nhạn rất thích loại da này vì.mp4`. Bản gốc ở Drive, thư mục `(link xin chủ kênh)`. Không chép clip nào khác để lipsync.
 - Clip trong mục 3 là hình người thật của kênh. Chỉ chép giữa các máy của nhà, không đưa lên chỗ công khai.
-- Ảnh tư liệu có giấy phép riêng từng tấm, xem [NGUON_ANH.md](engine/cat-giay/tu-lieu/NGUON_ANH.md). Ảnh CC BY và CC BY-SA phải hiện tên tác giả và giấy phép trên hình.
+- Ảnh tư liệu có giấy phép riêng từng tấm, xem [NGUON_ANH.md](engine/cat-giay/tu-lieu/NGUON_ANH.md). Ảnh CC BY và CC BY-SA phải ghi tên tác giả và giấy phép trong `script/ghi_cong_anh.txt` để dán vào mô tả lúc đăng.
 - Bài mẫu `nm13` có mấy cảnh lấy từ kho khác ngoài 5 thư mục này. Dùng nó làm khuôn viết JSON, thay `src` bằng clip của mình.
